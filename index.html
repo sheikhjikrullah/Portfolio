@@ -226,6 +226,22 @@ nav ul a:hover{color:var(--ink)}
 
 .lead+.gh{margin-top:0}
 
+.hf{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:40px;align-items:start}
+
+.hfs h3{font-size:1.5rem;margin-bottom:16px}
+
+.steps{list-style:none;counter-reset:st;display:grid;gap:14px;padding:0;margin:0}
+
+.steps li{counter-increment:st;position:relative;padding:16px 18px 16px 64px;border:1px solid var(--line);border-left:5px solid var(--red);background:var(--panel)}
+
+.steps li::before{content:counter(st);position:absolute;left:20px;top:14px;font:400 1.6rem/1 Anton,Impact,sans-serif;color:var(--red)}
+
+.steps b{display:block;margin-bottom:4px}
+
+.steps span{color:var(--mute)}
+
+@media(max-width:760px){.hf{grid-template-columns:1fr}.hf .card{max-width:320px}}
+
 .card:hover{border-color:var(--red)}
 
 .th{position:absolute;inset:0;background:center/cover;transition:transform .5s,filter .3s;filter:grayscale(1) contrast(1.1) brightness(.75)}
@@ -390,6 +406,8 @@ html:not(.js) #ld{display:none}
 
       <li><a href="#work">Work</a></li>
 
+      <li><a href="#higgsfield">Higgsfield</a></li>
+
       <li><a href="#social">Social</a></li>
 
       <li><a href="#contact">Contact</a></li>
@@ -545,7 +563,7 @@ html:not(.js) #ld{display:none}
 
 <a class="card v" href="https://vimeo.com/1250246375/1c9e4288af" target="_blank" rel="noopener" data-c="beauty" data-id="1250246375" data-h="1c9e4288af" data-src="vimeo" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Biltrax Podcast Reel</b><i>Podcast reel edit, RKC</i></span></a>
 
-<a class="card v" href="https://vimeo.com/1250263420" target="_blank" rel="noopener" data-c="ai" data-id="1250263420" data-src="vimeo" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Higgsfield Real Estate Production</b><i>Made using character and location sheets, ElevenLabs voice and Elements feature on Seedance 2.5.</i></span></a>
+<a class="card v" href="https://vimeo.com/1250290720" target="_blank" rel="noopener" data-c="real" data-id="1250290720" data-src="vimeo" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Houzeo Assignment</b><i>Real estate assignment video</i></span></a>
 
 <a class="card v" href="https://www.youtube.com/shorts/9UV7e8MbKdQ" target="_blank" rel="noopener" data-c="real" data-id="9UV7e8MbKdQ" data-r="v"><span class="th" style="background-image:url(https://i.ytimg.com/vi/9UV7e8MbKdQ/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Real Estate Reel 01</b><i>Real estate, RKC</i></span></a>
 
@@ -573,55 +591,69 @@ html:not(.js) #ld{display:none}
 
 
 
-<section id="social">
-
-
+<section id="higgsfield">
 
   <div class="wrap">
 
+    <h2>Higgsfield real estate production</h2>
 
+    <p class="lead">Made using character and location sheets, ElevenLabs voice and the Elements feature on Seedance 2.5.</p>
 
-    <h2>Social media edits</h2>
+    <div class="hf">
 
+      <a class="card v" href="https://vimeo.com/1250316203" target="_blank" rel="noopener" data-c="ai" data-id="1250316203" data-src="vimeo" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Higgsfield Real Estate Production</b><i>AI real estate video, Seedance 2.5</i></span></a>
 
+      <div class="hfs">
 
-    <p class="lead">Comedy and on-screen social content, edited for short-form and long-form platforms.</p>
+        <h3>How it was made</h3>
 
+        <ol class="steps">
 
+          <li><b>Character reference sheets</b><span>I started by creating character reference sheets, including a portrait, a front full-body view, and a back full-body view to maintain consistency.</span></li>
 
-    <h3 class="gh">Short-form comedy</h3>
+          <li><b>Room references</b><span>Next, I generated three-way reference images for each room.</span></li>
 
+          <li><b>Script and voiceover</b><span>Once the visuals were ready, I wrote the video script and created the voiceover using ElevenLabs.</span></li>
 
+          <li><b>Naming and Seedance prompt</b><span>I gave each character, room, and audio file its own name and used ChatGPT to create a detailed Seedance prompt, specifying the camera angles, scenes, and exactly when each element should appear according to the voiceover.</span></li>
 
-    <div class="grid">
+          <li><b>Generation in Seedance 2.5</b><span>Finally, I added all the references to the Elements tab in Seedance 2.5 and generated the video using the voiceover, ensuring the character&rsquo;s appearance and features remained consistent throughout.</span></li>
 
-<a class="card v" href="https://www.youtube.com/shorts/HmEE_Tt_d3c" target="_blank" rel="noopener" data-c="social" data-id="HmEE_Tt_d3c" data-r="v"><span class="th" style="background-image:url(https://i.ytimg.com/vi/HmEE_Tt_d3c/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>On-screen Acting Reel</b><i>Comedy reel, social media edit</i></span></a>
+        </ol>
 
-    </div>
-
-
-
-    <h3 class="gh">Long-form comedy</h3>
-
-
-
-    <div class="grid">
-
-<a class="card h" href="https://youtu.be/4yk5etnMdD0" target="_blank" rel="noopener" data-c="social" data-id="4yk5etnMdD0" data-r="h"><span class="th" style="background-image:url(https://i.ytimg.com/vi/4yk5etnMdD0/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Comedy Video Edit</b><i>Comedy reel, social media edit</i></span></a>
+      </div>
 
     </div>
-
-
 
   </div>
-
-
 
 </section>
 
 
 
+<section id="social">
 
+  <div class="wrap">
+
+    <h2>Social media edits</h2>
+
+    <p class="lead">Comedy and on-screen social content, edited for short-form and long-form platforms.</p>
+
+    <h3 class="gh">Short-form comedy</h3>
+
+    <div class="grid">
+<a class="card v" href="https://www.youtube.com/shorts/HmEE_Tt_d3c" target="_blank" rel="noopener" data-c="social" data-id="HmEE_Tt_d3c" data-r="v"><span class="th" style="background-image:url(https://i.ytimg.com/vi/HmEE_Tt_d3c/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>On-screen Acting Reel</b><i>Comedy reel, social media edit</i></span></a>
+    </div>
+
+    <h3 class="gh">Long-form comedy</h3>
+
+    <div class="grid">
+<a class="card h" href="https://youtu.be/4yk5etnMdD0" target="_blank" rel="noopener" data-c="social" data-id="4yk5etnMdD0" data-r="h"><span class="th" style="background-image:url(https://i.ytimg.com/vi/4yk5etnMdD0/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Comedy Video Edit</b><i>Comedy reel, social media edit</i></span></a>
+    </div>
+
+  </div>
+
+</section>
 
 
 
