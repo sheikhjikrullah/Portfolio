@@ -214,13 +214,17 @@ nav ul a:hover{color:var(--ink)}
 
 .tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
 
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+#grid,.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
 
 .card{display:block;text-decoration:none;position:relative;border:1px solid var(--line);background:#000 center/cover;color:#fff;cursor:pointer;overflow:hidden;text-align:left;padding:0;font:inherit;transform:perspective(700px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .15s,border-color .2s;animation:pop .45s both}
 
 .card.v{aspect-ratio:9/16}
 
 .card.h{aspect-ratio:16/9;grid-column:span 2}
+
+.gh{font:700 .95rem/1 Manrope,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:44px 0 18px}
+
+.lead+.gh{margin-top:0}
 
 .card:hover{border-color:var(--red)}
 
@@ -348,9 +352,9 @@ nav ul li:last-child a:hover{background:#000;color:#fff}
 
 html:not(.js) #ld{display:none}
 
-@media(max-width:760px){nav ul{width:100%;flex-wrap:wrap;gap:4px 18px;padding-bottom:12px}.js #mt{display:inline-flex}.js nav ul{display:none}.js nav ul.open{display:flex;flex-direction:column;gap:0}.js nav ul.open a{display:block;padding:12px 0;border-top:1px solid var(--line)}.two,.job{grid-template-columns:1fr;gap:20px}section{padding:72px 0}.card.h{grid-column:span 2}#grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){nav ul{width:100%;flex-wrap:wrap;gap:4px 18px;padding-bottom:12px}.js #mt{display:inline-flex}.js nav ul{display:none}.js nav ul.open{display:flex;flex-direction:column;gap:0}.js nav ul.open a{display:block;padding:12px 0;border-top:1px solid var(--line)}.two,.job{grid-template-columns:1fr;gap:20px}section{padding:72px 0}.card.h{grid-column:span 2}#grid,.grid{grid-template-columns:repeat(2,1fr)}}
 
-@media(max-width:480px){#grid{grid-template-columns:1fr}.card.h{grid-column:span 1}}
+@media(max-width:480px){#grid,.grid{grid-template-columns:1fr}.card.h{grid-column:span 1}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
@@ -385,6 +389,8 @@ html:not(.js) #ld{display:none}
       <li><a href="#skills">Skills</a></li>
 
       <li><a href="#work">Work</a></li>
+
+      <li><a href="#social">Social</a></li>
 
       <li><a href="#contact">Contact</a></li>
 
@@ -530,18 +536,23 @@ html:not(.js) #ld{display:none}
 
     <h2>Selected work</h2>
 
-    <p class="lead">Selected real estate, AI-assisted property, beauty, and social media work, including projects produced during my employment at RKC Digital Media.</p>
+    <p class="lead">Corporate, podcast, real estate, AI-assisted and salon work, including projects produced during my employment at RKC Digital Media.</p>
 
     <div class="tabs" id="tabs"></div>
 
     <div id="grid">
 <a class="card v" href="https://youtube.com/shorts/wnkdB3-RV0U?feature=share" target="_blank" rel="noopener" data-c="beauty" data-id="wnkdB3-RV0U" data-r="v"><span class="th" style="background-image:url(https://i.ytimg.com/vi/wnkdB3-RV0U/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Corporate After-Party &amp; Event Bytes</b><i>Corporate event, RKC</i></span></a>
 
+<a class="card v" href="https://vimeo.com/1250246375/1c9e4288af" target="_blank" rel="noopener" data-c="beauty" data-id="1250246375" data-h="1c9e4288af" data-src="vimeo" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Biltrax Podcast Reel</b><i>Podcast reel edit, RKC</i></span></a>
+
+<a class="card v" href="https://vimeo.com/1250263420" target="_blank" rel="noopener" data-c="ai" data-id="1250263420" data-src="vimeo" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Higgsfield Real Estate Production</b><i>Made using character and location sheets, ElevenLabs voice and Elements feature on Seedance 2.5.</i></span></a>
+
 <a class="card v" href="https://www.youtube.com/shorts/9UV7e8MbKdQ" target="_blank" rel="noopener" data-c="real" data-id="9UV7e8MbKdQ" data-r="v"><span class="th" style="background-image:url(https://i.ytimg.com/vi/9UV7e8MbKdQ/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Real Estate Reel 01</b><i>Real estate, RKC</i></span></a>
 
 <a class="card v" href="https://www.youtube.com/shorts/hRhmtq90Aac" target="_blank" rel="noopener" data-c="real" data-id="hRhmtq90Aac" data-r="v"><span class="th" style="background-image:url(https://i.ytimg.com/vi/hRhmtq90Aac/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Real Estate Reel 02</b><i>Real estate, RKC</i></span></a>
 
 <a class="card v" href="https://www.youtube.com/shorts/0V_TN22hQ4k" target="_blank" rel="noopener" data-c="real" data-id="0V_TN22hQ4k" data-r="v"><span class="th" style="background-image:url(https://i.ytimg.com/vi/0V_TN22hQ4k/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Real Estate Reel 03</b><i>Real estate, RKC</i></span></a>
+
 <a class="card v" href="https://youtube.com/shorts/wkU-K8IQZ4s" target="_blank" rel="noopener" data-c="real" data-id="wkU-K8IQZ4s" data-r="v"><span class="th" style="background-image:url(https://i.ytimg.com/vi/wkU-K8IQZ4s/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Real Estate Reel 04</b><i>Real estate, RKC</i></span></a>
 
 <a class="card v" href="https://www.youtube.com/shorts/t11uq18juak" target="_blank" rel="noopener" data-c="real" data-id="t11uq18juak" data-r="v"><span class="th" style="background-image:url(https://i.ytimg.com/vi/t11uq18juak/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Real Estate Reel 05</b><i>Real estate, RKC</i></span></a>
@@ -562,12 +573,6 @@ html:not(.js) #ld{display:none}
 
 <a class="card v" href="https://www.youtube.com/shorts/YbNhPvXQTOI" target="_blank" rel="noopener" data-c="beauty" data-id="YbNhPvXQTOI" data-r="v"><span class="th" style="background-image:url(https://i.ytimg.com/vi/YbNhPvXQTOI/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Salon Celebration Reel</b><i>Salon, RKC</i></span></a>
 
-<a class="card v" href="https://www.youtube.com/shorts/HmEE_Tt_d3c" target="_blank" rel="noopener" data-c="social" data-id="HmEE_Tt_d3c" data-r="v"><span class="th" style="background-image:url(https://i.ytimg.com/vi/HmEE_Tt_d3c/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>On-screen Acting Reel</b><i>Comedy reel, social media edit</i></span></a>
-
-<a class="card h" href="https://youtu.be/4yk5etnMdD0" target="_blank" rel="noopener" data-c="social" data-id="4yk5etnMdD0" data-r="h"><span class="th" style="background-image:url(https://i.ytimg.com/vi/4yk5etnMdD0/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Comedy Video Edit</b><i>Comedy reel, social media edit</i></span></a>
-
-<a class="card v" href="https://vimeo.com/1250246375/1c9e4288af" target="_blank" rel="noopener" data-c="social" data-id="1250246375" data-h="1c9e4288af" data-src="vimeo" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Biltrax Podcast Reel</b><i>Podcast reel edit, RKC</i></span></a>
-
     </div>
 
   </div>
@@ -576,6 +581,32 @@ html:not(.js) #ld{display:none}
 
 
 
+<section id="social">
+
+  <div class="wrap">
+
+    <h2>Social media edits</h2>
+
+    <p class="lead">Comedy and on-screen social content, edited for short-form and long-form platforms.</p>
+
+    <h3 class="gh">Short-form comedy</h3>
+
+    <div class="grid">
+<a class="card v" href="https://www.youtube.com/shorts/HmEE_Tt_d3c" target="_blank" rel="noopener" data-c="social" data-id="HmEE_Tt_d3c" data-r="v"><span class="th" style="background-image:url(https://i.ytimg.com/vi/HmEE_Tt_d3c/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>On-screen Acting Reel</b><i>Comedy reel, social media edit</i></span></a>
+    </div>
+
+    <h3 class="gh">Long-form comedy</h3>
+
+    <div class="grid">
+<a class="card h" href="https://youtu.be/4yk5etnMdD0" target="_blank" rel="noopener" data-c="social" data-id="4yk5etnMdD0" data-r="h"><span class="th" style="background-image:url(https://i.ytimg.com/vi/4yk5etnMdD0/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Comedy Video Edit</b><i>Comedy reel, social media edit</i></span></a>
+    </div>
+
+  </div>
+
+</section>
+
+
+
 <section id="contact">
 
   <div class="wrap">
@@ -640,7 +671,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-const TABS=[["all","All"],["real","Real estate"],["ai","AI-enhanced"],["beauty","Other RKC work"],["social","Social media"]];
+const TABS=[["all","All"],["real","Real estate"],["ai","AI-enhanced"],["beauty","Other RKC work"]];
 
 
 
@@ -706,7 +737,7 @@ $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
 
  $$("#tabs button").forEach(x=>x.classList.toggle("on",x===b));
 
- $$(".card").forEach(c=>{const show=b.dataset.f==="all"||c.dataset.c===b.dataset.f;c.style.display=show?"":"none";c.style.animation="none";c.offsetHeight;c.style.animation=""})});
+ $$("#grid .card").forEach(c=>{const show=b.dataset.f==="all"||c.dataset.c===b.dataset.f;c.style.display=show?"":"none";c.style.animation="none";c.offsetHeight;c.style.animation=""})});
 
 
 
@@ -786,7 +817,7 @@ $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
      else if(v===0){try{st.p.seekTo(0);st.p.playVideo()}catch(x){}}},
     onAutoplayBlocked(){st.blocked=true;paint(st)},
     onError(){fail(st)}};
-   if(st.vimeo)f.src="https://player.vimeo.com/video/"+id+"?h="+st.h+"&autoplay=1&muted=1&loop=1&autopause=0&controls=0&playsinline=1&title=0&byline=0&portrait=0&app_id=58479";
+   if(st.vimeo)f.src="https://player.vimeo.com/video/"+id+(st.h?"?h="+st.h+"&":"?")+"autoplay=1&muted=1&loop=1&autopause=0&controls=0&playsinline=1&title=0&byline=0&portrait=0&app_id=58479";
    else f.src="https://www.youtube.com/embed/"+id+"?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&fs=0&iv_load_policy=3"+(ORIGIN?"&origin="+encodeURIComponent(ORIGIN):"");
    f.title=st.title+" (video preview)";f.setAttribute("allow","autoplay; fullscreen; encrypted-media; picture-in-picture");f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");f.tabIndex=-1;f.setAttribute("loading","lazy");
    st.pv.appendChild(f);
@@ -802,7 +833,7 @@ $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
 
  /* Vimeo thumbnail (best effort; card stays black if it can't load) */
  cards.forEach(c=>{if(c.dataset.src!=="vimeo")return;
-  fetch("https://vimeo.com/api/oembed.json?width=640&url="+encodeURIComponent("https://vimeo.com/"+c.dataset.id+"/"+c.dataset.h)).then(r=>r.json()).then(d=>{if(d&&d.thumbnail_url)c.querySelector(".th").style.backgroundImage="url("+d.thumbnail_url+")"}).catch(()=>{})});
+  fetch("https://vimeo.com/api/oembed.json?width=640&url="+encodeURIComponent("https://vimeo.com/"+c.dataset.id+(c.dataset.h?"/"+c.dataset.h:""))).then(r=>r.json()).then(d=>{if(d&&d.thumbnail_url)c.querySelector(".th").style.backgroundImage="url("+d.thumbnail_url+")"}).catch(()=>{})});
 
  /* lazy creation near viewport */
 
@@ -820,7 +851,7 @@ $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
 
  /* click: play with sound, switch audio, mute on second click */
 
- $("#grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;
+ document.addEventListener("click",e=>{const c=e.target.closest(".card");if(!c||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;
 
   const st=S.get(c);if(st.failed)return;/* fall through to YouTube link */
 
@@ -848,11 +879,11 @@ if(matchMedia("(pointer:fine)").matches&&!RM){
 
  document.addEventListener("pointerover",e=>{const c=e.target.closest(".card");const a=e.target.closest("a,button,.card");cur.classList.toggle("big",!!c);cur.textContent=c?"PLAY":"";if(!c)cur.style.borderColor=a?"#000":""});
 
- $("#grid").addEventListener("pointermove",e=>{const c=e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect();
+ document.addEventListener("pointermove",e=>{const c=e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect();
 
   c.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*10+"deg");c.style.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*10+"deg")});
 
- $("#grid").addEventListener("pointerout",e=>{const c=e.target.closest(".card");if(c){c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")}});
+ document.addEventListener("pointerout",e=>{const c=e.target.closest(".card");if(c){c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")}});
 
  $$(".mag").forEach(b=>{b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});
 
