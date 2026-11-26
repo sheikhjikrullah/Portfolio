@@ -214,6 +214,10 @@ nav ul a:hover{color:var(--ink)}
 
 .tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
 
+.tabs a.tl{display:inline-block;text-decoration:none;border:1px solid var(--red);color:var(--red);padding:9px 20px;font:500 .95rem Manrope,system-ui,sans-serif;transition:all .2s}
+
+.tabs a.tl:hover{background:var(--red);color:#fff}
+
 #grid,.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
 
 .card{display:block;text-decoration:none;position:relative;border:1px solid var(--line);background:#000 center/cover;color:#fff;cursor:pointer;overflow:hidden;text-align:left;padding:0;font:inherit;transform:perspective(700px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .15s,border-color .2s;animation:pop .45s both}
@@ -781,7 +785,7 @@ if(!RM)$$("[data-to]").forEach(e=>{e.textContent="0";io.observe(e)});
 
 /* work filters */
 
-$("#tabs").innerHTML=TABS.map((t,i)=>`<button type="button" data-f="${t[0]}" class="${i?"":"on"}">${t[1]}</button>`).join("");
+$("#tabs").innerHTML=TABS.map((t,i)=>`<button type="button" data-f="${t[0]}" class="${i?"":"on"}">${t[1]}</button>`).join("")+'<a class="tl" href="#higgsfield">Higgsfield production &rarr;</a>';
 
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
 
