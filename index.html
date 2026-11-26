@@ -567,7 +567,7 @@ html:not(.js) #ld{display:none}
 
 <a class="card v" href="https://vimeo.com/1250246375/1c9e4288af" target="_blank" rel="noopener" data-c="beauty" data-id="1250246375" data-h="1c9e4288af" data-src="vimeo" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Biltrax Podcast Reel</b><i>Podcast reel edit, RKC</i></span></a>
 
-<a class="card v" href="https://vimeo.com/1250290720" target="_blank" rel="noopener" data-c="real" data-id="1250290720" data-src="vimeo" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Houzeo Assignment</b><i>Real estate assignment video</i></span></a>
+<a class="card v" href="https://vimeo.com/1250290720" target="_blank" rel="noopener" data-show-after="2026-11-28T00:00:00+05:30" data-c="real" data-id="1250290720" data-src="vimeo" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Houzeo Assignment</b><i>Real estate assignment video</i></span></a>
 
 <a class="card v" href="https://www.youtube.com/shorts/9UV7e8MbKdQ" target="_blank" rel="noopener" data-c="real" data-id="9UV7e8MbKdQ" data-r="v"><span class="th" style="background-image:url(https://i.ytimg.com/vi/9UV7e8MbKdQ/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Real Estate Reel 01</b><i>Real estate, RKC</i></span></a>
 
@@ -722,6 +722,10 @@ html:not(.js) #ld{display:none}
 <script>
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* scheduled reveal: cards with data-show-after stay hidden until that date/time */
+
+$$("[data-show-after]").forEach(c=>{const t=new Date(c.dataset.showAfter).getTime();if(t&&Date.now()<t)c.remove()});
 
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
