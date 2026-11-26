@@ -566,6 +566,8 @@ html:not(.js) #ld{display:none}
 
 <a class="card h" href="https://youtu.be/4yk5etnMdD0" target="_blank" rel="noopener" data-c="social" data-id="4yk5etnMdD0" data-r="h"><span class="th" style="background-image:url(https://i.ytimg.com/vi/4yk5etnMdD0/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Comedy Video Edit</b><i>Comedy reel, social media edit</i></span></a>
 
+<a class="card v" href="https://vimeo.com/1250246375/1c9e4288af" target="_blank" rel="noopener" data-c="social" data-id="1250246375" data-h="1c9e4288af" data-src="vimeo" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Biltrax Podcast Reel</b><i>Podcast reel edit, RKC</i></span></a>
+
     </div>
 
   </div>
@@ -726,7 +728,7 @@ $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
 
  const cards=$$(".card"),S=new Map(),ORIGIN=/^https?:/.test(location.protocol)?location.origin:"";
 
- let audible=null,apiP=null;
+ let audible=null,apiP=null,vmP=null;
 
  const loadAPI=()=>apiP||(apiP=new Promise((ok,no)=>{if(window.YT&&YT.Player)return ok();
 
@@ -734,13 +736,23 @@ $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
 
   const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.onerror=no;document.head.appendChild(s);setTimeout(no,15000)}));
 
+ const loadVimeo=()=>vmP||(vmP=new Promise((ok,no)=>{if(window.Vimeo&&Vimeo.Player)return ok();
+  const s=document.createElement("script");s.src="https://player.vimeo.com/api/player.js";s.onload=ok;s.onerror=no;document.head.appendChild(s);setTimeout(no,15000)}));
+
+ /* Vimeo adapter: exposes the same small interface the YouTube player uses */
+ function vimeoPlayer(f,ev){const vp=new Vimeo.Player(f);let ps=-1;
+  const o={getPlayerState:()=>ps,mute:()=>{vp.setMuted(true).catch(()=>{})},unMute:()=>{vp.setMuted(false).catch(()=>{})},setVolume:v=>{vp.setVolume(v/100).catch(()=>{})},
+   playVideo:()=>{vp.play().catch(()=>ev.onAutoplayBlocked())},pauseVideo:()=>{vp.pause().catch(()=>{})},seekTo:t=>{vp.setCurrentTime(t).catch(()=>{})}};
+  vp.on("playing",()=>{ps=1;ev.onStateChange({data:1})});vp.on("bufferstart",()=>{ps=3});vp.on("pause",()=>{ps=2});vp.on("error",()=>ev.onError());
+  vp.ready().then(()=>ev.onReady()).catch(()=>ev.onError());return o}
+
  const state=st=>{try{return st.p.getPlayerState()}catch(e){return -1}};
 
  function badge(st,txt){st.b.textContent=txt;st.c.setAttribute("aria-label",st.title+". "+txt)}
 
  function paint(st){const snd=audible===st;st.c.classList.toggle("snd",snd);
 
-  if(st.failed)return badge(st,"Open on YouTube");
+  if(st.failed)return badge(st,st.vimeo?"Open on Vimeo":"Open on YouTube");
 
   if(!st.ready)return badge(st,"Loading…");
 
@@ -764,41 +776,33 @@ $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
 
  function make(st){if(st.made||st.failed)return;st.made=true;st.c.classList.add("pvon");paint(st);
 
-  loadAPI().then(()=>{const id=st.id,f=document.createElement("iframe");
-
-   f.src="https://www.youtube.com/embed/"+id+"?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&fs=0&iv_load_policy=3"+(ORIGIN?"&origin="+encodeURIComponent(ORIGIN):"");
-
-   f.title=st.title+" (video preview)";f.setAttribute("allow","autoplay; encrypted-media; picture-in-picture");f.tabIndex=-1;f.setAttribute("loading","lazy");
-
-   st.pv.appendChild(f);
-
-   st.p=new YT.Player(f,{events:{
-
+  (st.vimeo?loadVimeo():loadAPI()).then(()=>{const id=st.id,f=document.createElement("iframe");
+   const ev={
     onReady(){st.ready=true;try{st.p.mute()}catch(e){}
-
      if(st.pending&&st.vis){st.pending=false;setSound(st,true)}
-
      else{st.pending=false;if(st.vis&&!RM){st.p.playVideo();checkPlaying(st,2500)}else if(!st.vis){try{st.p.pauseVideo()}catch(e){}}else if(RM){st.blocked=true}paint(st)}},
-
     onStateChange(e){const v=e.data;
-
      if(v===1||v===3){st.blocked=false;st.c.classList.add("live");paint(st)}
-
      else if(v===0){try{st.p.seekTo(0);st.p.playVideo()}catch(x){}}},
-
     onAutoplayBlocked(){st.blocked=true;paint(st)},
-
-    onError(){fail(st)}}});
-
+    onError(){fail(st)}};
+   if(st.vimeo)f.src="https://player.vimeo.com/video/"+id+"?h="+st.h+"&autoplay=1&muted=1&loop=1&autopause=0&controls=0&playsinline=1&title=0&byline=0&portrait=0&app_id=58479";
+   else f.src="https://www.youtube.com/embed/"+id+"?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist="+id+"&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&fs=0&iv_load_policy=3"+(ORIGIN?"&origin="+encodeURIComponent(ORIGIN):"");
+   f.title=st.title+" (video preview)";f.setAttribute("allow","autoplay; fullscreen; encrypted-media; picture-in-picture");f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");f.tabIndex=-1;f.setAttribute("loading","lazy");
+   st.pv.appendChild(f);
+   st.p=st.vimeo?vimeoPlayer(f,ev):new YT.Player(f,{events:ev});
    setTimeout(()=>{if(!st.ready&&!st.failed){if(st.pending)fail(st)}},12000)
-
   }).catch(()=>fail(st))}
 
- cards.forEach(c=>{const r=c.getBoundingClientRect(),st={c,id:c.dataset.id,title:c.querySelector("b").textContent,p:null,ready:false,vis:r.bottom>62&&r.top<innerHeight,made:false,blocked:false,pending:false,failed:false};
+ cards.forEach(c=>{const r=c.getBoundingClientRect(),st={c,id:c.dataset.id,vimeo:c.dataset.src==="vimeo",h:c.dataset.h,title:c.querySelector("b").textContent,p:null,ready:false,vis:r.bottom>62&&r.top<innerHeight,made:false,blocked:false,pending:false,failed:false};
 
   st.pv=document.createElement("span");st.pv.className="pv";st.b=document.createElement("span");st.b.className="st";st.b.setAttribute("aria-hidden","true");
 
   c.querySelector(".th").after(st.pv);c.appendChild(st.b);S.set(c,st)});
+
+ /* Vimeo thumbnail (best effort; card stays black if it can't load) */
+ cards.forEach(c=>{if(c.dataset.src!=="vimeo")return;
+  fetch("https://vimeo.com/api/oembed.json?width=640&url="+encodeURIComponent("https://vimeo.com/"+c.dataset.id+"/"+c.dataset.h)).then(r=>r.json()).then(d=>{if(d&&d.thumbnail_url)c.querySelector(".th").style.backgroundImage="url("+d.thumbnail_url+")"}).catch(()=>{})});
 
  /* lazy creation near viewport */
 
