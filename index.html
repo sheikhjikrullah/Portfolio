@@ -12,7 +12,7 @@
 
 <meta name="description" content="Portfolio of Sheikh Jikrullah, videographer and video editor. Real estate reels, CSR documentary, salon and AI-assisted videos.">
 
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#eef6f5">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23e10600'/%3E%3C/svg%3E">
 
@@ -22,7 +22,7 @@
 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Manrope:wght@400;500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 
 <style>
 
@@ -60,7 +60,7 @@ h2::after{content:"";display:block;width:56px;height:5px;background:var(--red);m
 
 /* loader */
 
-#ld{position:fixed;inset:0;background:#fff;z-index:100;display:grid;place-items:center;transition:transform .8s cubic-bezier(.77,0,.18,1)}
+#ld{position:fixed;inset:0;background:#fff;z-index:100;display:grid;place-items:center;transition:transform .45s cubic-bezier(.77,0,.18,1)}
 
 #ld.go{transform:translateY(-100%)}
 
@@ -328,9 +328,9 @@ nav ul li:last-child a:hover{background:#000;color:#fff}
 
 @keyframes gl{50%{opacity:.25;transform:translate(10px,6px)}}
 
-.js #hero>.wrap>:not(.art){animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:1.4s}
+.js #hero>.wrap>:not(.art){animation:rise .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:.25s}
 
-.js #hero>.wrap>h1{animation-delay:1.2s}
+.js #hero>.wrap>h1{animation-delay:.1s}
 
 @keyframes rise{from{opacity:0;transform:translateY(26px)}}
 
@@ -380,6 +380,194 @@ html:not(.js) #ld{display:none}
 
 </style>
 
+<style>
+/* ===== redesign: light teal + orange, hard-shadow system, 3D layers ===== */
+:root{--red:#ff6b1a;--ink:#0a2530;--mute:#4b6670;--line:rgba(10,37,48,.2);--panel:rgba(15,139,141,.08);--bg:#eef6f5;--teal:#0f8b8d;--teald:#0a5c63;--tealT:#d5ebe8;--orT:#ffe5d3}
+::selection{background:var(--red);color:var(--ink)}
+body{background:var(--bg)}
+body::after{opacity:.04}
+h1,h2,h3,.logo,#ld div,.stat strong,.steps li::before,.mt span{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;letter-spacing:-.015em}
+h2{font-size:clamp(2.3rem,5.4vw,3.8rem)}
+#ld{background:var(--bg)}
+nav{background:rgba(238,246,245,.86)}
+nav ul li:last-child a{color:var(--ink);border-radius:999px}
+nav ul li:last-child a:hover{background:var(--ink);color:#fff}
+#cur{color:var(--ink)}
+.btn{border:2px solid var(--ink);background:var(--red);color:var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{background:var(--red);color:var(--ink);border-color:var(--ink);transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.btn.ghost{background:#fff}
+.btn.ghost:hover{background:var(--tealT);color:var(--ink);border-color:var(--ink)}
+section{border-top:2px solid var(--ink)}
+#about,#skills,#higgsfield{background:#fff}
+#experience{background:var(--bg)}
+#work{background:var(--tealT)}
+#social{background:var(--orT)}
+#contact{background:var(--tealT)}
+footer{background:#fff;border-top:2px solid var(--ink)}
+.js .rv{transform:perspective(900px) translateY(36px) rotateX(10deg)}
+
+/* hero + premiere stage */
+#hero{overflow-x:clip}
+#hero>.wrap{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.25fr);gap:64px;align-items:center}
+#hero h1{font-size:clamp(3rem,6.6vw,5.9rem);line-height:.95}
+#hero h1 span{color:var(--teal);-webkit-text-stroke:0}
+.role b{color:var(--teald)}
+.loc svg{fill:var(--red)}
+.cta{margin:28px 0 8px}
+.prem{position:relative;perspective:1500px;padding:12px 4% 0 0}
+.pst{position:relative;transform-style:preserve-3d;transform:rotateY(calc(var(--py,0)*12deg)) rotateX(calc(var(--px,0)*-8deg + var(--sc,0)*10deg));transition:transform .2s ease-out;animation:unfold 1s cubic-bezier(.2,.8,.2,1) .35s both}
+@keyframes unfold{from{opacity:0;transform:rotateY(-48deg) rotateX(12deg) translateZ(-320px) scale(.88)}}
+.pgl{position:absolute;inset:6% -5% -7% 7%;background:var(--teal);transform:translateZ(-70px)}
+.pwin{position:relative;background:#fff;border:2px solid var(--ink);box-shadow:0 34px 60px -20px rgba(10,37,48,.35)}
+.pwin::before,.pwin::after{content:"";position:absolute;width:30px;height:30px;border:4px solid var(--red);pointer-events:none;z-index:2}
+.pwin::before{top:-12px;left:-12px;border-right:0;border-bottom:0}
+.pwin::after{right:-12px;bottom:-12px;border-left:0;border-top:0}
+.pbar{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:2px solid var(--ink);font:700 .78rem Manrope,system-ui,sans-serif}
+.pbar b{flex:none;width:10px;height:10px;border-radius:50%;background:var(--red);animation:bl 1.1s steps(2) infinite}
+.pbar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbar em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--mute)}
+.sh{position:absolute;display:block;pointer-events:none;transform:translate3d(calc(var(--py,0)*var(--d)*1px),calc(var(--px,0)*var(--d)*1px),0) translateZ(calc(var(--z)*1px))}
+.s1{width:46%;aspect-ratio:1;border-radius:50%;background:var(--red);right:-9%;top:-16%}
+.s2{width:72px;height:72px;border:7px solid var(--teal);border-radius:50%;left:-30px;bottom:16%}
+.s3{width:30px;height:30px;border:4px solid var(--ink);background:var(--red);left:44%;bottom:-22px}
+.note{position:absolute;left:1%;top:-38px;margin:0;font:600 1.6rem/1 Caveat,cursive;color:var(--teald);transform:rotate(-5deg);z-index:4;display:flex;align-items:flex-end;gap:4px;pointer-events:none}
+.pcap{margin-top:34px;padding-right:clamp(0px,17vw,230px);color:var(--mute);font-size:.95rem}
+.pcap strong{color:var(--ink)}
+.art{top:auto;right:-3%;bottom:-13%;width:min(21vw,230px);z-index:5;pointer-events:none}
+#lens{display:block;width:100%;height:100%}
+.art.gl svg{display:none}
+
+/* film strip + marquee */
+#scrub{border-top:2px solid var(--ink);background:var(--tealT)}
+#strip::before,#strip::after{background:repeating-linear-gradient(90deg,var(--ink) 0 10px,transparent 10px 20px)}
+.fr{background:#fff}
+#ph span{color:var(--ink)}
+.mq{background:var(--red);color:var(--ink);border-block:2px solid var(--ink)}
+.mt span::after{background:var(--ink)}
+
+/* content */
+.stat strong{color:var(--teal)}
+.sk>div{background:#fff;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--teal);transition:transform .2s,box-shadow .2s}
+.sk>div:nth-child(even){box-shadow:6px 6px 0 var(--red)}
+.sk>div:hover{border-color:var(--ink);transform:translate(-3px,-3px)}
+.chips span{background:#fff;border-radius:999px}
+.chips span:hover{background:var(--red);border-color:var(--ink);color:var(--ink)}
+.train,.steps li{background:#fff;border:2px solid var(--ink);border-left:6px solid var(--red)}
+.steps li::before{color:var(--teal)}
+.tabs button{background:#fff;border:2px solid var(--ink);border-radius:999px;color:var(--ink)}
+.tabs button:hover{background:var(--tealT);border-color:var(--ink)}
+.tabs button.on{background:var(--red);border-color:var(--ink);color:var(--ink)}
+.tabs a.tl{border:2px solid var(--teald);color:var(--teald);border-radius:999px}
+.tabs a.tl:hover{background:var(--teald);color:#fff}
+.card{border:2px solid var(--ink);box-shadow:5px 5px 0 var(--red)}
+.card:hover,.card.snd{border-color:var(--ink);box-shadow:8px 8px 0 var(--teal)}
+.card .pl,.st{color:var(--ink)}
+.gh{color:var(--teald)}
+.sign{font:600 2.6rem/1 Caveat,cursive;color:var(--teald);margin-top:34px;transform:rotate(-3deg);width:max-content}
+
+/* 3D tool orbit */
+.orb3{height:120px;perspective:1000px;margin:34px 0 26px;display:flex;justify-content:center;align-items:center}
+.ring3{position:relative;width:176px;height:50px;transform-style:preserve-3d;animation:orbit 30s linear infinite}
+.ring3 span{position:absolute;inset:0;display:grid;place-items:center;background:#fff;border:2px solid var(--ink);border-radius:999px;font-weight:700;font-size:.9rem;white-space:nowrap;box-shadow:4px 4px 0 var(--teal);backface-visibility:hidden;transform:rotateY(calc(var(--i)*45deg)) translateZ(min(300px,38vw))}
+.ring3 span:nth-child(even){box-shadow:4px 4px 0 var(--red)}
+@keyframes orbit{to{transform:rotateY(-360deg)}}
+.orb3:hover .ring3{animation-play-state:paused}
+
+@media(max-width:900px){#hero>.wrap{grid-template-columns:1fr;gap:64px}.art{right:0;width:130px}.prem{padding-right:3%}}
+
+/* ===== v3: custom player + depth-layered lower sections ===== */
+.card .th{background:radial-gradient(circle at 75% 20%,rgba(255,107,26,.6),transparent 45%),linear-gradient(160deg,var(--teal),var(--ink));filter:none}
+.card:hover .th{transform:scale(1.05)}
+.card.live .th{opacity:0}
+.vp{position:relative;aspect-ratio:16/9;background:var(--ink);overflow:hidden}
+.vposter{position:absolute;inset:0;width:100%;border:0;cursor:pointer;color:#fff;display:grid;place-content:center;justify-items:center;gap:8px;font:inherit;background:radial-gradient(circle at 78% 22%,rgba(255,107,26,.65),transparent 42%),radial-gradient(circle at 18% 85%,rgba(15,139,141,.9),transparent 50%),var(--ink)}
+.vposter .big{width:84px;height:84px;border-radius:50%;background:var(--red);color:var(--ink);border:3px solid #fff;display:grid;place-items:center;box-shadow:5px 5px 0 #fff;transition:transform .2s;animation:pulse 1.8s ease-in-out infinite}
+.vposter:hover .big{transform:scale(1.1)}
+.vposter b{font:800 clamp(1.2rem,3vw,1.7rem)/1 "Bricolage Grotesque",system-ui,sans-serif}
+.vposter small{opacity:.8}
+@keyframes pulse{50%{box-shadow:5px 5px 0 #fff,0 0 0 14px rgba(255,107,26,.25)}}
+.vmount,.vshield{position:absolute;inset:0}
+.vmount iframe{width:100%;height:100%;border:0;display:block}
+.vshield{z-index:2;cursor:pointer}
+.vctl{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;gap:10px;align-items:center;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.vctl button{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid #fff;background:var(--red);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.vbar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.35);position:relative;cursor:pointer}
+.vbar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--red);border-radius:4px}
+.card:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+/* depth layers */
+#work,#higgsfield,#social,#contact{position:relative;overflow:hidden;isolation:isolate}
+#work .wrap,#higgsfield .wrap,#social .wrap,#contact .wrap{position:relative}
+.bgword{position:absolute;left:50%;top:4%;z-index:-1;pointer-events:none;white-space:nowrap;font:800 clamp(7rem,26vw,23rem)/.8 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.16);transform:translate3d(-50%,calc(var(--p,0)*-160px),0)}
+#higgsfield .bgword,#social .bgword{-webkit-text-stroke-color:rgba(10,37,48,.12)}
+.fl{position:absolute;z-index:-1;pointer-events:none;transform:translate3d(calc(var(--mx,0)*var(--d,0)*1px),calc(var(--my,0)*var(--d,0)*1px + var(--p,0)*var(--v,-80)*1px),0) rotate(calc(var(--p,0)*var(--r,90)*1deg))}
+.f1{width:150px;height:150px;border-radius:50%;background:var(--red);right:6%;top:12%;opacity:.9}
+.f2{width:110px;height:110px;border:10px solid var(--teal);left:3%;top:48%}
+.f3{width:70px;height:70px;border:6px solid #fff;border-radius:50%;right:14%;bottom:10%;background:var(--teal)}
+#higgsfield .f3,#social .f1{background:var(--ink)}
+.mq.dk{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mq.dk .mt{animation-direction:reverse}
+.mq.dk .mt span::after{background:var(--red)}
+/* work: cinema dark */
+#work{background:var(--ink);color:#fff}
+#work h2{color:#fff}
+#work .lead{color:#a9c2c8}
+#work .tabs button{background:transparent;color:#fff;border-color:#fff}
+#work .tabs button:hover{background:rgba(255,255,255,.15)}
+#work .tabs button.on{background:var(--red);color:var(--ink);border-color:var(--red)}
+#work .tabs a.tl{color:#5fd0cd;border-color:#5fd0cd}
+#work .tabs a.tl:hover{background:#5fd0cd;color:var(--ink)}
+#grid,.grid{gap:24px;grid-auto-flow:dense}#grid .card,.grid .card{min-width:0}
+#work .card{border-color:#fff;box-shadow:6px 6px 0 var(--red)}
+#work .card:hover,#work .card.snd{border-color:#fff;box-shadow:9px 9px 0 var(--teal)}
+/* higgsfield */
+#higgsfield .hf .card{position:sticky;top:90px}
+.steps li{transition:opacity .7s,transform .7s,box-shadow .2s}
+.steps li:hover{transform:translateX(8px);box-shadow:6px 6px 0 var(--teal)}
+/* social */
+
+#social .gh{display:inline-block;background:var(--ink);color:#fff;padding:7px 16px;border-radius:999px}
+/* contact */
+
+@media(max-width:760px){#higgsfield .hf .card{position:static}.f2{display:none}#grid,.grid{gap:16px}}
+@media(prefers-reduced-motion:reduce){.bgword,.fl{transform:none!important}}
+/* ===== v4 ===== */
+.st{width:34px;height:34px;padding:0;border-radius:50%;place-items:center}
+.card.pvon .st{display:grid}
+.st.t{width:auto;padding:0 12px;border-radius:999px}
+.hf{grid-template-columns:minmax(220px,300px) 1fr}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;perspective:1200px}
+.tile{position:relative;min-height:230px;background:#fff;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--teal);overflow:hidden;transition:translate .2s,box-shadow .2s}
+.tile:nth-child(even){box-shadow:6px 6px 0 var(--red)}
+.tile:hover{translate:-3px -3px;box-shadow:9px 9px 0 var(--ink)}
+.tile:last-child{grid-column:1/-1;min-height:170px}
+.tile .bd{padding:24px}
+.tile h4{font:800 1.3rem/1.15 "Bricolage Grotesque",system-ui,sans-serif;margin-bottom:10px}
+.tile p{color:var(--mute);font-size:.95rem}
+.tile .cv{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;padding:16px;background:var(--ink);color:#fff;transition:transform .9s cubic-bezier(.7,0,.2,1);transition-delay:calc(var(--i)*.2s + .45s)}
+.tile:nth-child(odd) .cv{background:var(--teald)}
+.tile .cv b{font:800 4.5rem/1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--red)}
+.tile .cv small{font:700 .85rem Manrope,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.js .tile.in .cv{transform:translateY(-101%)}
+html:not(.js) .tile .cv{display:none}
+@media(max-width:760px){.tiles{grid-template-columns:1fr}.tile:last-child{grid-column:auto}}
+/* headings */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.w>span{display:inline-block;transform:translateY(112%);transition:transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*70ms)}
+h2.in .w>span{transform:none}
+#contact h2.cb{font-size:clamp(3.2rem,11vw,8.5rem);line-height:.9;letter-spacing:-.045em;margin-bottom:26px}
+#contact h2.cb::after{width:120px;height:8px}
+@media(prefers-reduced-motion:reduce){.w>span{transform:none}.js .tile .cv{display:none}}
+/* ===== v5: light from above ===== */
+#lamp{position:fixed;top:0;left:0;right:0;height:64vh;z-index:55;pointer-events:none;opacity:var(--lamp,.55);transition:opacity .6s;background:radial-gradient(ellipse 55% 90% at 50% 0%,rgba(255,238,200,.42),rgba(255,238,200,.12) 50%,transparent 74%)}
+.js .rv,.js .rv:not(.in){opacity:1;transform:none}
+.lt{position:relative;overflow:hidden}
+.lt::before,.lt::after{content:"";position:absolute;left:0;right:0;pointer-events:none;z-index:4}
+.lt::after{inset:0;background:#031a22;opacity:calc((1 - var(--l,1))*.78)}
+.lt::before{top:0;height:70%;background:linear-gradient(180deg,rgba(255,244,214,0),rgba(255,244,214,.65) 55%,rgba(255,244,214,0));transform:translateY(calc(-100% + var(--l,1)*230%));opacity:calc(var(--l,1)*(1 - var(--l,1))*3.4)}
+#work::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(540px circle at var(--wx,50%) var(--wy,0%),rgba(255,226,160,.2),transparent 66%)}
+.pcap{max-width:100%}.pwin::after{display:none}.art{bottom:-22%}
+@media(prefers-reduced-motion:reduce){.lt::before,.lt::after{display:none}}
+</style>
 </head>
 
 <body>
@@ -389,6 +577,7 @@ html:not(.js) #ld{display:none}
 <div id="pg"></div>
 
 <div id="cur" aria-hidden="true"></div>
+<div id="lamp" aria-hidden="true"></div>
 
 
 
@@ -428,7 +617,7 @@ html:not(.js) #ld{display:none}
 
   <div class="wrap" id="top">
 
-    <h1>Sheikh<br><span>Jikrullah</span></h1>
+    <div class="hl"><h1>Sheikh<br><span>Jikrullah</span></h1>
 
     <p class="role"><span class="sr">Videographer and Video Editor</span><b id="tw" aria-hidden="true">Videographer &amp; Video Editor</b><span class="caret" aria-hidden="true"></span></p>
 
@@ -446,7 +635,21 @@ html:not(.js) #ld{display:none}
 
     </div>
 
-    <div class="art" aria-hidden="true"><svg viewBox="0 0 400 400"><g class="tk"><circle cx="200" cy="200" r="184" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="3 11"/></g><g class="orb"><circle cx="200" cy="16" r="9" fill="#e10600"/></g><circle cx="200" cy="200" r="150" fill="#fff" stroke="#111" stroke-width="10"/><circle cx="200" cy="200" r="124" fill="#111"/><circle cx="200" cy="200" r="104" fill="none" stroke="#e10600" stroke-width="4"/><g class="ap"><path d="M200 118L236 176L172 166Z" fill="#fff" transform="rotate(0 200 200)"/><path d="M200 118L236 176L172 166Z" fill="#e10600" transform="rotate(60 200 200)"/><path d="M200 118L236 176L172 166Z" fill="#fff" transform="rotate(120 200 200)"/><path d="M200 118L236 176L172 166Z" fill="#e10600" transform="rotate(180 200 200)"/><path d="M200 118L236 176L172 166Z" fill="#fff" transform="rotate(240 200 200)"/><path d="M200 118L236 176L172 166Z" fill="#e10600" transform="rotate(300 200 200)"/></g><circle cx="200" cy="200" r="30" fill="#111" stroke="#fff" stroke-width="3"/><circle class="gl" cx="165" cy="165" r="14" fill="#fff" opacity=".8"/><g fill="none" stroke="#111" stroke-width="6"><path d="M10 50V10H50"/><path d="M350 10H390V50"/><path d="M10 350V390H50"/><path d="M350 390H390V350"/></g><g class="rec"><circle cx="70" cy="34" r="8" fill="#e10600"/></g><text x="86" y="40" font-family="Manrope,system-ui,sans-serif" font-weight="700" font-size="16" fill="#111">REC</text></svg></div>
+    </div>
+<div class="prem" id="prem">
+  <div class="pst">
+    <i class="sh s1" style="--d:-34;--z:-120"></i>
+    <div class="pgl"></div>
+    <div class="pwin">
+      <div class="pbar" aria-hidden="true"><b></b><span>Naam Foundation &times; Tata Motors</span><em id="ptc">00:00:00:00</em></div>
+      <div class="vp" id="hv"><button class="vposter" id="hvp" type="button" aria-label="Play documentary"><span class="big"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><b>Click to play</b><small>Naam Foundation &times; Tata Motors</small></button><div class="vmount" id="hvm"></div><div class="vshield" id="hvs" hidden></div><div class="vctl" id="hvc" hidden><button type="button" id="hvpp"></button><button type="button" id="hvmu"></button><span class="vbar" id="hvbar"><i id="hvb"></i></span></div></div><script src="https://player.vimeo.com/api/player.js"></script>
+    </div>
+    <i class="sh s2" style="--d:26;--z:90"></i>
+  </div>
+  <p class="note" aria-hidden="true">start here<svg width="46" height="40" viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4C20 2 34 12 39 30M30 24l9 8 4-12"/></svg></p>
+  <p class="pcap"><strong>Documentary</strong> for Naam Foundation and Tata Motors, produced for RKC Digital Media.</p>
+  <div class="art" aria-hidden="true"><canvas id="lens"></canvas><svg viewBox="0 0 400 400"><g class="tk"><circle cx="200" cy="200" r="184" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="3 11"/></g><g class="orb"><circle cx="200" cy="16" r="9" fill="#e10600"/></g><circle cx="200" cy="200" r="150" fill="#fff" stroke="#111" stroke-width="10"/><circle cx="200" cy="200" r="124" fill="#111"/><circle cx="200" cy="200" r="104" fill="none" stroke="#e10600" stroke-width="4"/><g class="ap"><path d="M200 118L236 176L172 166Z" fill="#fff" transform="rotate(0 200 200)"/><path d="M200 118L236 176L172 166Z" fill="#e10600" transform="rotate(60 200 200)"/><path d="M200 118L236 176L172 166Z" fill="#fff" transform="rotate(120 200 200)"/><path d="M200 118L236 176L172 166Z" fill="#e10600" transform="rotate(180 200 200)"/><path d="M200 118L236 176L172 166Z" fill="#fff" transform="rotate(240 200 200)"/><path d="M200 118L236 176L172 166Z" fill="#e10600" transform="rotate(300 200 200)"/></g><circle cx="200" cy="200" r="30" fill="#111" stroke="#fff" stroke-width="3"/><circle class="gl" cx="165" cy="165" r="14" fill="#fff" opacity=".8"/><g fill="none" stroke="#111" stroke-width="6"><path d="M10 50V10H50"/><path d="M350 10H390V50"/><path d="M10 350V390H50"/><path d="M350 390H390V350"/></g><g class="rec"><circle cx="70" cy="34" r="8" fill="#e10600"/></g><text x="86" y="40" font-family="Manrope,system-ui,sans-serif" font-weight="700" font-size="16" fill="#111">REC</text></svg></div>
+</div>
 
   </div>
 
@@ -478,7 +681,7 @@ html:not(.js) #ld{display:none}
 
       <h2>About</h2>
 
-      <p class="lead">I shoot on location with a Sony A6400 and camera gimbal, and edit in DaVinci Resolve, working on corporate reels, a CSR documentary, real estate and salon content. I also build AI-assisted videos with Google Flow and Leonardo AI. I’m looking for a videography or video editing role where I can keep delivering clean, story-led work.</p>
+      <p class="lead">I shoot on location with a Sony A6400 and camera gimbal, and edit in DaVinci Resolve, working on corporate reels, a CSR documentary, real estate and salon content. I also build AI-assisted videos with Google Flow, Google Veo, Higgsfield AI and Seedance AI. I’m looking for a videography or video editing role where I can keep delivering clean, story-led work.</p>
 
     </div>
 
@@ -531,6 +734,7 @@ html:not(.js) #ld{display:none}
   <div class="wrap">
 
     <h2>Skills</h2>
+    <div class="orb3" aria-hidden="true"><div class="ring3"><span style="--i:0">DaVinci Resolve</span><span style="--i:1">Sony A6400</span><span style="--i:2">Google Flow</span><span style="--i:3">Google Veo</span><span style="--i:4">Higgsfield AI</span><span style="--i:5">Seedance AI</span><span style="--i:6">VEED</span><span style="--i:7">CorelDRAW</span></div></div>
 
     <div class="sk rv" style="margin-top:30px">
 
@@ -538,7 +742,7 @@ html:not(.js) #ld{display:none}
 
       <div><h3>Editing and post-production</h3><div class="chips"><span>DaVinci Resolve</span><span>VEED</span><span>Visual storytelling</span><span>Short-form edits</span><span>Long-form edits</span><span>Adobe Podcast audio cleaning</span></div></div>
 
-      <div><h3>AI and creative tools</h3><div class="chips"><span>ChatGPT</span><span>Claude</span><span>Grok</span><span>Google Flow</span><span>Leonardo AI</span><span>Higgsfield AI</span><span>Seedance</span><span>AI-assisted videos</span></div></div>
+      <div><h3>AI and creative tools</h3><div class="chips"><span>ChatGPT</span><span>Claude</span><span>Grok</span><span>Google Flow</span><span>Google Veo</span><span>Higgsfield AI</span><span>Seedance AI</span><span>Leonardo AI</span><span>AI-assisted videos</span></div></div>
 
       <div><h3>Graphic design</h3><div class="chips"><span>CorelDRAW</span></div></div>
 
@@ -552,7 +756,8 @@ html:not(.js) #ld{display:none}
 
 
 
-<section id="work">
+<div class="mq dk" aria-hidden="true"><div class="mt"><span>Corporate reels</span><span>Podcast edits</span><span>Real estate</span><span>AI-enhanced films</span><span>Salon &amp; beauty</span><span>Social comedy</span><span>Corporate reels</span><span>Podcast edits</span><span>Real estate</span><span>AI-enhanced films</span><span>Salon &amp; beauty</span><span>Social comedy</span><span>Corporate reels</span><span>Podcast edits</span><span>Real estate</span><span>AI-enhanced films</span><span>Salon &amp; beauty</span><span>Social comedy</span><span>Corporate reels</span><span>Podcast edits</span><span>Real estate</span><span>AI-enhanced films</span><span>Salon &amp; beauty</span><span>Social comedy</span></div></div>
+<section id="work"><div class="bgword" aria-hidden="true">WORK</div><i class="fl f1" style="--d:40;--v:-160" aria-hidden="true"></i><i class="fl f2" style="--d:-30;--v:120;--r:180" aria-hidden="true"></i><i class="fl f3" style="--d:60;--v:-60;--r:-120" aria-hidden="true"></i>
 
   <div class="wrap">
 
@@ -563,29 +768,29 @@ html:not(.js) #ld{display:none}
     <div class="tabs" id="tabs"></div>
 
     <div id="grid">
-<a class="card v" href="https://youtube.com/shorts/wnkdB3-RV0U?feature=share" target="_blank" rel="noopener" data-c="beauty" data-id="wnkdB3-RV0U" data-r="v"><span class="th" style="background-image:url(https://i.ytimg.com/vi/wnkdB3-RV0U/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Corporate After-Party &amp; Event Bytes</b><i>Corporate event, RKC</i></span></a>
+<div class="card v" role="button" tabindex="0" data-k="fFUwVlItM0Jka253fHk=" data-c="corp" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Corporate After-Party &amp; Event Bytes</b><i>Corporate event, RKC</i></span></div>
 
-<a class="card v" href="https://vimeo.com/1250246375/1c9e4288af" target="_blank" rel="noopener" data-c="beauty" data-id="1250246375" data-h="1c9e4288af" data-src="vimeo" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Biltrax Podcast Reel</b><i>Podcast reel edit, RKC</i></span></a>
+<div class="card v" role="button" tabindex="0" data-k="ZmE4ODI0ZTljMXw1NzM2NDIwNTIxfHY=" data-c="corp" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Biltrax Podcast Reel</b><i>Podcast reel edit, RKC</i></span></div>
 
-<a class="card v" href="https://vimeo.com/1250290720" target="_blank" rel="noopener" data-show-after="2026-11-28T00:00:00+05:30" data-c="real" data-id="1250290720" data-src="vimeo" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Houzeo Assignment</b><i>Real estate assignment video</i></span></a>
+<div class="card v" role="button" tabindex="0" data-show-after="2026-11-28T00:00:00+05:30" data-k="fDAyNzA5MjA1MjF8dg==" data-c="real" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Houzeo Assignment</b><i>Real estate assignment video</i></span></div>
 
-<a class="card v" href="https://www.youtube.com/shorts/9UV7e8MbKdQ" target="_blank" rel="noopener" data-c="real" data-id="9UV7e8MbKdQ" data-r="v"><span class="th" style="background-image:url(https://i.ytimg.com/vi/9UV7e8MbKdQ/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Real Estate Reel 01</b><i>Real estate, RKC</i></span></a>
+<div class="card v" role="button" tabindex="0" data-k="fFFkS2JNOGU3VlU5fHk=" data-c="real" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Real Estate Reel 01</b><i>Real estate, RKC</i></span></div>
 
-<a class="card v" href="https://www.youtube.com/shorts/hRhmtq90Aac" target="_blank" rel="noopener" data-c="real" data-id="hRhmtq90Aac" data-r="v"><span class="th" style="background-image:url(https://i.ytimg.com/vi/hRhmtq90Aac/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Real Estate Reel 02</b><i>Real estate, RKC</i></span></a>
+<div class="card v" role="button" tabindex="0" data-k="fGNhQTA5cXRtaFJofHk=" data-c="real" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Real Estate Reel 02</b><i>Real estate, RKC</i></span></div>
 
-<a class="card v" href="https://youtube.com/shorts/wkU-K8IQZ4s" target="_blank" rel="noopener" data-c="real" data-id="wkU-K8IQZ4s" data-r="v"><span class="th" style="background-image:url(https://i.ytimg.com/vi/wkU-K8IQZ4s/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Real Estate Reel 03</b><i>Real estate, RKC</i></span></a>
+<div class="card v" role="button" tabindex="0" data-k="fHM0WlFJOEstVWt3fHk=" data-c="real" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Real Estate Reel 03</b><i>Real estate, RKC</i></span></div>
 
-<a class="card v" href="https://www.youtube.com/shorts/xxWFErMhrCQ" target="_blank" rel="noopener" data-c="real" data-id="xxWFErMhrCQ" data-r="v"><span class="th" style="background-image:url(https://i.ytimg.com/vi/xxWFErMhrCQ/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Real Estate Reel 04</b><i>Real estate, RKC</i></span></a>
+<div class="card v" role="button" tabindex="0" data-k="fFFDcmhNckVGV3h4fHk=" data-c="real" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Real Estate Reel 04</b><i>Real estate, RKC</i></span></div>
 
-<a class="card v" href="https://www.youtube.com/shorts/GMolbRjjtvc" target="_blank" rel="noopener" data-c="ai" data-id="GMolbRjjtvc" data-r="v"><span class="th" style="background-image:url(https://i.ytimg.com/vi/GMolbRjjtvc/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>AI-Enhanced Property Reel 01</b><i>AI-assisted, RKC</i></span></a>
+<div class="card v" role="button" tabindex="0" data-k="fGN2dGpqUmJsb01HfHk=" data-c="ai" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>AI-Enhanced Property Reel 01</b><i>AI-assisted, RKC</i></span></div>
 
-<a class="card v" href="https://www.youtube.com/shorts/PXgfHQH72mk" target="_blank" rel="noopener" data-c="ai" data-id="PXgfHQH72mk" data-r="v"><span class="th" style="background-image:url(https://i.ytimg.com/vi/PXgfHQH72mk/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>AI-Enhanced Property Reel 02</b><i>AI-assisted, RKC</i></span></a>
+<div class="card v" role="button" tabindex="0" data-k="fGttMjdIUUhmZ1hQfHk=" data-c="ai" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>AI-Enhanced Property Reel 02</b><i>AI-assisted, RKC</i></span></div>
 
-<a class="card v" href="https://www.youtube.com/shorts/Uw6RP8Q4kkI" target="_blank" rel="noopener" data-c="ai" data-id="Uw6RP8Q4kkI" data-r="v"><span class="th" style="background-image:url(https://i.ytimg.com/vi/Uw6RP8Q4kkI/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>AI-Enhanced Property Reel 03</b><i>AI-assisted, RKC</i></span></a>
+<div class="card v" role="button" tabindex="0" data-k="fElrazRROFBSNndVfHk=" data-c="ai" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>AI-Enhanced Property Reel 03</b><i>AI-assisted, RKC</i></span></div>
 
-<a class="card h" href="https://youtu.be/OjPdrzwhDoY" target="_blank" rel="noopener" data-c="beauty" data-id="OjPdrzwhDoY" data-r="h"><span class="th" style="background-image:url(https://i.ytimg.com/vi/OjPdrzwhDoY/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Brow Master: Behind the Scenes</b><i>Video editing only, RKC</i></span></a>
+<div class="card h" role="button" tabindex="0" data-k="fFlvRGh3enJkUGpPfHk=" data-c="beauty" data-r="h"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Brow Master: Behind the Scenes</b><i>Video editing only, RKC</i></span></div>
 
-<a class="card v" href="https://www.youtube.com/shorts/YbNhPvXQTOI" target="_blank" rel="noopener" data-c="beauty" data-id="YbNhPvXQTOI" data-r="v"><span class="th" style="background-image:url(https://i.ytimg.com/vi/YbNhPvXQTOI/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Salon Celebration Reel</b><i>Salon, RKC</i></span></a>
+<div class="card v" role="button" tabindex="0" data-k="fElPVFFYdlBoTmJZfHk=" data-c="beauty" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Salon Celebration Reel</b><i>Salon, RKC</i></span></div>
 
     </div>
 
@@ -595,7 +800,7 @@ html:not(.js) #ld{display:none}
 
 
 
-<section id="higgsfield">
+<section id="higgsfield"><div class="bgword" aria-hidden="true">AI</div><i class="fl f1" style="--d:-40;--v:-120" aria-hidden="true"></i><i class="fl f3" style="--d:50;--v:100;--r:140" aria-hidden="true"></i>
 
   <div class="wrap">
 
@@ -605,25 +810,13 @@ html:not(.js) #ld{display:none}
 
     <div class="hf">
 
-      <a class="card v" href="https://vimeo.com/1250316203" target="_blank" rel="noopener" data-c="ai" data-id="1250316203" data-src="vimeo" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Higgsfield Real Estate Production</b><i>AI real estate video, Seedance 2.5</i></span></a>
+      <div class="card v" role="button" tabindex="0" data-k="fDMwMjYxMzA1MjF8dg==" data-c="ai" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Higgsfield Real Estate Production</b><i>AI real estate video, Seedance 2.5</i></span></div>
 
       <div class="hfs">
 
         <h3>How it was made</h3>
 
-        <ol class="steps">
-
-          <li><b>Character reference sheets</b><span>I started by creating character reference sheets, including a portrait, a front full-body view, and a back full-body view to maintain consistency.</span></li>
-
-          <li><b>Room references</b><span>Next, I generated three-way reference images for each room.</span></li>
-
-          <li><b>Script and voiceover</b><span>Once the visuals were ready, I wrote the video script and created the voiceover using ElevenLabs.</span></li>
-
-          <li><b>Naming and Seedance prompt</b><span>I gave each character, room, and audio file its own name and used ChatGPT to create a detailed Seedance prompt, specifying the camera angles, scenes, and exactly when each element should appear according to the voiceover.</span></li>
-
-          <li><b>Generation in Seedance 2.5</b><span>Finally, I added all the references to the Elements tab in Seedance 2.5 and generated the video using the voiceover, ensuring the character&rsquo;s appearance and features remained consistent throughout.</span></li>
-
-        </ol>
+        <div class="tiles"><div class="tile rv" style="--i:0"><div class="cv" aria-hidden="true"><b>01</b><small>Character reference sheets</small></div><div class="bd"><h4>Character reference sheets</h4><p>I started by creating character reference sheets, including a portrait, a front full-body view, and a back full-body view to maintain consistency.</p></div></div><div class="tile rv" style="--i:1"><div class="cv" aria-hidden="true"><b>02</b><small>Room references</small></div><div class="bd"><h4>Room references</h4><p>Next, I generated three-way reference images for each room.</p></div></div><div class="tile rv" style="--i:2"><div class="cv" aria-hidden="true"><b>03</b><small>Script and voiceover</small></div><div class="bd"><h4>Script and voiceover</h4><p>Once the visuals were ready, I wrote the video script and created the voiceover using ElevenLabs.</p></div></div><div class="tile rv" style="--i:3"><div class="cv" aria-hidden="true"><b>04</b><small>Naming and Seedance prompt</small></div><div class="bd"><h4>Naming and Seedance prompt</h4><p>I gave each character, room, and audio file its own name and used ChatGPT to create a detailed Seedance prompt, specifying the camera angles, scenes, and exactly when each element should appear according to the voiceover.</p></div></div><div class="tile rv" style="--i:4"><div class="cv" aria-hidden="true"><b>05</b><small>Generation in Seedance 2.5</small></div><div class="bd"><h4>Generation in Seedance 2.5</h4><p>Finally, I added all the references to the Elements tab in Seedance 2.5 and generated the video using the voiceover, ensuring the character&rsquo;s appearance and features remained consistent throughout.</p></div></div></div>
 
       </div>
 
@@ -635,7 +828,7 @@ html:not(.js) #ld{display:none}
 
 
 
-<section id="social">
+<section id="social"><div class="bgword" aria-hidden="true">SOCIAL</div><i class="fl f2" style="--d:40;--v:-140;--r:200" aria-hidden="true"></i><i class="fl f1" style="--d:-50;--v:90" aria-hidden="true"></i>
 
   <div class="wrap">
 
@@ -646,13 +839,13 @@ html:not(.js) #ld{display:none}
     <h3 class="gh">Short-form comedy</h3>
 
     <div class="grid">
-<a class="card v" href="https://www.youtube.com/shorts/HmEE_Tt_d3c" target="_blank" rel="noopener" data-c="social" data-id="HmEE_Tt_d3c" data-r="v"><span class="th" style="background-image:url(https://i.ytimg.com/vi/HmEE_Tt_d3c/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>On-screen Acting Reel</b><i>Comedy reel, social media edit</i></span></a>
+<div class="card v" role="button" tabindex="0" data-k="fGMzZF90VF9FRW1IfHk=" data-c="social" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>On-screen Acting Reel</b><i>Comedy reel, social media edit</i></span></div>
     </div>
 
     <h3 class="gh">Long-form comedy</h3>
 
     <div class="grid">
-<a class="card h" href="https://youtu.be/4yk5etnMdD0" target="_blank" rel="noopener" data-c="social" data-id="4yk5etnMdD0" data-r="h"><span class="th" style="background-image:url(https://i.ytimg.com/vi/4yk5etnMdD0/hqdefault.jpg)"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Comedy Video Edit</b><i>Comedy reel, social media edit</i></span></a>
+<div class="card h" role="button" tabindex="0" data-k="fDBEZE1udGU1a3k0fHk=" data-c="social" data-r="h"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Comedy Video Edit</b><i>Comedy reel, social media edit</i></span></div>
     </div>
 
   </div>
@@ -661,11 +854,11 @@ html:not(.js) #ld{display:none}
 
 
 
-<section id="contact">
+<section id="contact"><i class="fl f1" style="--d:-40;--v:-120" aria-hidden="true"></i><i class="fl f2" style="--d:50;--v:140;--r:160" aria-hidden="true"></i><i class="fl f3" style="--d:30;--v:-80;--r:-100" aria-hidden="true"></i>
 
   <div class="wrap">
 
-    <h2>Let’s connect</h2>
+    <h2 class="cb">Let’s connect</h2>
 
     <p class="lead">I am interested in full-time videographer and video editor opportunities. Please connect with me to discuss how my production and editing experience could contribute to your team.</p>
 
@@ -678,6 +871,8 @@ html:not(.js) #ld{display:none}
       
 
     </div>
+
+    <p class="sign rv">— Sheikh</p>
 
     <ul class="det rv">
 
@@ -729,18 +924,13 @@ $$("[data-show-after]").forEach(c=>{const t=new Date(c.dataset.showAfter).getTim
 
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-const TABS=[["all","All"],["real","Real estate"],["ai","AI-enhanced"],["beauty","Other RKC work"]];
+const TABS=[["all","All"],["corp","Corporate & podcast"],["real","Real estate"],["ai","AI-enhanced"],["beauty","Salon & beauty"]];
 
 
 
 /* loader */
-
-(function(){const n=$("#ln"),ld=$("#ld");let v=0;const done=()=>{ld.classList.add("go");setTimeout(()=>ld.remove(),900)};
-
- if(RM){return done()}const t=setInterval(()=>{v+=Math.ceil(Math.random()*9);if(v>=100){v=100;clearInterval(t);setTimeout(done,250)}n.textContent=v},45)})();
-
-
-
+(function(){const n=$("#ln"),ld=$("#ld");let v=0;const done=()=>{ld.classList.add("go");setTimeout(()=>ld.remove(),500)};
+ if(RM)return done();const t=setInterval(()=>{v=Math.min(100,v+Math.ceil(Math.random()*14)+8);n.textContent=v;if(v>=100){clearInterval(t);setTimeout(done,60)}},35)})();
 /* progress bar */
 
 addEventListener("scroll",()=>{const h=document.documentElement;$("#pg").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true});
@@ -818,6 +1008,7 @@ $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
  const cards=$$(".card"),S=new Map(),ORIGIN=/^https?:/.test(location.protocol)?location.origin:"";
 
  let audible=null,apiP=null,vmP=null;
+ const dec=k=>{const p=atob(k).split("").reverse().join("").split("|");return{vimeo:p[0]==="v",id:p[1],h:p[2]}};
 
  const loadAPI=()=>apiP||(apiP=new Promise((ok,no)=>{if(window.YT&&YT.Player)return ok();
 
@@ -837,17 +1028,18 @@ $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
 
  const state=st=>{try{return st.p.getPlayerState()}catch(e){return -1}};
 
- function badge(st,txt){st.b.textContent=txt;st.c.setAttribute("aria-label",st.title+". "+txt)}
+ const SV=d=>'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round">'+d+'</svg>',SPK={on:SV('<path d="M3 9v6h4l5 4V5L7 9H3z" stroke="none"/><path d="M15.5 8.5a5 5 0 010 7" fill="none"/>'),off:SV('<path d="M3 9v6h4l5 4V5L7 9H3z" stroke="none"/><path d="M16 9l5 6M21 9l-5 6" fill="none"/>'),play:SV('<path d="M8 5v14l11-7z" stroke="none"/>')};
+ function badge(st,txt,k){st.b.classList.toggle("t",!k);if(k)st.b.innerHTML=SPK[k];else st.b.textContent=txt;st.b.style.visibility=txt==="Loading…"?"hidden":"";st.c.setAttribute("aria-label",st.title+". "+txt)}
 
  function paint(st){const snd=audible===st;st.c.classList.toggle("snd",snd);
 
-  if(st.failed)return badge(st,st.vimeo?"Open on Vimeo":"Open on YouTube");
+  if(st.failed)return badge(st,"Video unavailable");
 
   if(!st.ready)return badge(st,"Loading…");
 
-  if(st.blocked)return badge(st,"Tap to play");
+  if(st.blocked)return badge(st,"Paused","play");
 
-  badge(st,snd?"Sound on – tap to mute":"Tap for sound")}
+  badge(st,snd?"Sound on":"Sound off",snd?"on":"off")}
 
  function checkPlaying(st,ms){clearTimeout(st.t);st.t=setTimeout(()=>{if(st.ready&&(st.vis||audible===st)&&state(st)!==1&&state(st)!==3){st.blocked=true;paint(st)}},ms)}
 
@@ -857,7 +1049,7 @@ $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
 
   if(on){if(audible&&audible!==st){try{audible.p.mute()}catch(e){}const o=audible;audible=null;paint(o)}
 
-   audible=st;st.blocked=false;try{st.p.unMute();st.p.setVolume(100);st.p.playVideo()}catch(e){}checkPlaying(st,1500)}
+   audible=st;window.__heroPause&&window.__heroPause();st.blocked=false;try{st.p.unMute();st.p.setVolume(100);st.p.playVideo()}catch(e){}checkPlaying(st,1500)}
 
   else{try{st.p.mute()}catch(e){}if(audible===st)audible=null}
 
@@ -883,15 +1075,11 @@ $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
    setTimeout(()=>{if(!st.ready&&!st.failed){if(st.pending)fail(st)}},12000)
   }).catch(()=>fail(st))}
 
- cards.forEach(c=>{const r=c.getBoundingClientRect(),st={c,id:c.dataset.id,vimeo:c.dataset.src==="vimeo",h:c.dataset.h,title:c.querySelector("b").textContent,p:null,ready:false,vis:r.bottom>62&&r.top<innerHeight,made:false,blocked:false,pending:false,failed:false};
+ cards.forEach(c=>{const r=c.getBoundingClientRect(),st={c,...dec(c.dataset.k),title:c.querySelector("b").textContent,p:null,ready:false,vis:r.bottom>62&&r.top<innerHeight,made:false,blocked:false,pending:false,failed:false};
 
   st.pv=document.createElement("span");st.pv.className="pv";st.b=document.createElement("span");st.b.className="st";st.b.setAttribute("aria-hidden","true");
 
   c.querySelector(".th").after(st.pv);c.appendChild(st.b);S.set(c,st)});
-
- /* Vimeo thumbnail (best effort; card stays black if it can't load) */
- cards.forEach(c=>{if(c.dataset.src!=="vimeo")return;
-  fetch("https://vimeo.com/api/oembed.json?width=640&url="+encodeURIComponent("https://vimeo.com/"+c.dataset.id+(c.dataset.h?"/"+c.dataset.h:""))).then(r=>r.json()).then(d=>{if(d&&d.thumbnail_url)c.querySelector(".th").style.backgroundImage="url("+d.thumbnail_url+")"}).catch(()=>{})});
 
  /* lazy creation near viewport */
 
@@ -907,6 +1095,9 @@ $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
 
   cards.forEach(c=>{near.observe(c);see.observe(c)})}
 
+ window.__cardsMute=()=>{if(audible)setSound(audible,false)};
+ document.addEventListener("contextmenu",e=>{if(e.target.closest(".card,#hv"))e.preventDefault()});
+ document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("card")){e.preventDefault();e.target.click()}});
  /* click: play with sound, switch audio, mute on second click */
 
  document.addEventListener("click",e=>{const c=e.target.closest(".card");if(!c||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;
@@ -935,7 +1126,7 @@ if(matchMedia("(pointer:fine)").matches&&!RM){
 
  (function l(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(l)})();
 
- document.addEventListener("pointerover",e=>{const c=e.target.closest(".card");const a=e.target.closest("a,button,.card");cur.classList.toggle("big",!!c);cur.textContent=c?"PLAY":"";if(!c)cur.style.borderColor=a?"#000":""});
+ document.addEventListener("pointerover",e=>{const c=e.target.closest(".card");const a=e.target.closest("a,button,.card");cur.classList.toggle("big",!!c);cur.textContent="";if(!c)cur.style.borderColor=a?"#000":""});
 
  document.addEventListener("pointermove",e=>{const c=e.target.closest(".card");if(!c)return;const r=c.getBoundingClientRect();
 
@@ -993,6 +1184,101 @@ $("#yr").textContent=new Date().getFullYear();
 
 </script>
 
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* premiere stage: pointer + scroll tilt the layered 3D scene, live timecode */
+(function(){const h=$("#hero"),R=document.documentElement.style;
+ if(!RM&&matchMedia("(pointer:fine)").matches){h.addEventListener("pointermove",e=>{R.setProperty("--py",e.clientX/innerWidth-.5);R.setProperty("--px",e.clientY/innerHeight-.5)});
+  h.addEventListener("pointerleave",()=>{R.setProperty("--py",0);R.setProperty("--px",0)})}
+ if(!RM)addEventListener("scroll",()=>R.setProperty("--sc",Math.min(1,scrollY/innerHeight)),{passive:true});
+ const tc=$("#ptc"),p=n=>String(Math.floor(n)).padStart(2,"0");
+ if(tc&&!RM)setInterval(()=>{const t=performance.now()/1000;tc.textContent="00:"+p(t/60%60)+":"+p(t%60)+":"+p((t%1)*24)},42)})();
+
+/* real-time 3D lens (three.js): turns with the pointer, grip ring rotates with scroll */
+addEventListener("DOMContentLoaded",function(){const cv=$("#lens");if(!cv||RM||!window.THREE)return;
+ let r;try{r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){return}
+ const box=cv.parentNode;box.classList.add("gl");r.setPixelRatio(Math.min(devicePixelRatio||1,2));
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,60);cam.position.z=12;
+ sc.add(new THREE.HemisphereLight(0xffffff,0x4fb3b3,1.15));
+ const d1=new THREE.DirectionalLight(0xffffff,1.5);d1.position.set(4,5,7);sc.add(d1);
+ const d2=new THREE.DirectionalLight(0xff8a4c,1.2);d2.position.set(-5,-3,4);sc.add(d2);
+ const g=new THREE.Group(),grip=new THREE.Group();sc.add(g);g.add(grip);
+ const M=(c,m,ro)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:ro,side:THREE.DoubleSide});
+ const cyl=(a,b,h,mat,z,open)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(a,b,h,64,1,open),mat);m.rotation.x=Math.PI/2;m.position.z=z;g.add(m)};
+ cyl(2.1,2.1,2.8,M(0x0a2530,.55,.4),0,true);
+ cyl(2.0,1.75,1.1,M(0x12404a,.6,.35),1.95,true);
+ cyl(1.9,1.9,.9,M(0x1a4650,.5,.5),-1.8,false);
+ const rg=new THREE.BoxGeometry(.09,.2,1.1),rm=M(0x2b6a73,.7,.3);
+ for(let i=0;i<72;i++){const a=i/72*Math.PI*2,b=new THREE.Mesh(rg,rm);b.position.set(Math.cos(a)*2.12,Math.sin(a)*2.12,-.3);b.rotation.z=a-Math.PI/2;grip.add(b)}
+ const tor=(R,t,c,z)=>{const m=new THREE.Mesh(new THREE.TorusGeometry(R,t,16,96),M(c,.35,.35));m.position.z=z;g.add(m)};
+ tor(2.14,.09,0xff6b1a,1.42);tor(1.95,.05,0x5fd0cd,2.5);
+ const glass=new THREE.Mesh(new THREE.SphereGeometry(1.7,48,32),new THREE.MeshPhysicalMaterial({color:0x061a22,metalness:.25,roughness:.06,clearcoat:1,clearcoatRoughness:.04}));
+ glass.scale.z=.5;glass.position.z=1;g.add(glass);
+ [[.5,.62,0x5fd0cd],[.95,1.02,0xff6b1a]].forEach(([a,b,c])=>{const m=new THREE.Mesh(new THREE.RingGeometry(a,b,64),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.5,side:THREE.DoubleSide}));m.position.z=1.9;g.add(m)});
+ const sp=new THREE.Mesh(new THREE.SphereGeometry(.09,16,16),new THREE.MeshBasicMaterial({color:0xffffff}));sp.position.set(.6,.6,1.82);g.add(sp);
+ let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ const size=()=>{const w=box.clientWidth||200;r.setSize(w,w,false)};size();addEventListener("resize",size);
+ (function f(t){g.rotation.y+=((-.55+mx*.8+Math.sin(t/2400)*.2)-g.rotation.y)*.06;g.rotation.x+=((.3+my*.45)-g.rotation.x)*.06;grip.rotation.z=scrollY*.004;r.render(sc,cam);requestAnimationFrame(f)})(0)});
+
+</script>
+<script>
+/* hero documentary: click-to-play, then sound on with pause / mute controls kept */
+(function(){
+ const dec=k=>atob(k).split("").reverse().join("").split("|"),[,ID,H]=dec("MjhhN2ZiMjg1ZHwwMDMxMjgwNTIxfHY=");
+ const poster=$("#hvp"),mount=$("#hvm"),shield=$("#hvs"),ctl=$("#hvc"),pp=$("#hvpp"),mu=$("#hvmu"),bar=$("#hvbar"),fill=$("#hvb");
+ const P=d=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">'+d+'</svg>';
+ const IC={play:P('<path d="M8 5v14l11-7z"/>'),pause:P('<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>'),on:P('<path d="M3 9v6h4l5 4V5L7 9H3zM15.5 8.5a5 5 0 010 7" stroke="currentColor" stroke-width="2" fill="none"/>'),off:P('<path d="M3 9v6h4l5 4V5L7 9H3zM16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/>')};
+ let vp=null,playing=false,muted=false,started=false,sp=null;
+ const loadV=()=>sp||(sp=new Promise((ok,no)=>{if(window.Vimeo&&Vimeo.Player)return ok();const s=document.createElement("script");s.src="https://player.vimeo.com/api/player.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)}));
+ setTimeout(()=>loadV().catch(()=>{sp=null}),900);
+ const icons=()=>{pp.innerHTML=IC[playing?"pause":"play"];pp.setAttribute("aria-label",playing?"Pause":"Play");mu.innerHTML=IC[muted?"off":"on"];mu.setAttribute("aria-label",muted?"Unmute":"Mute")};
+ icons();
+ const toggle=()=>{if(!vp)return;playing?vp.pause():(vp.play(),window.__cardsMute&&window.__cardsMute())};
+ async function start(){if(started)return;started=true;const b=poster.querySelector("b");b.textContent="Loading…";
+  try{await loadV()}catch(e){started=false;sp=null;b.textContent="Couldn’t load – tap to retry";return}
+  const f=document.createElement("iframe");
+  f.src="https://player.vimeo.com/video/"+ID+"?h="+H+"&autoplay=1&loop=1&controls=0&title=0&byline=0&portrait=0&playsinline=1&dnt=1&autopause=0&app_id=58479";
+  f.allow="autoplay; fullscreen; picture-in-picture; encrypted-media";f.title="Documentary";f.tabIndex=-1;f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
+  mount.appendChild(f);shield.hidden=false;
+  vp=new Vimeo.Player(f);
+  vp.on("play",()=>{playing=true;icons();poster.hidden=true;ctl.hidden=false;window.__cardsMute&&window.__cardsMute()});
+  vp.on("pause",()=>{playing=false;icons()});
+  vp.on("timeupdate",d=>{fill.style.width=d.percent*100+"%"});
+  vp.ready().then(()=>{vp.setLoop(true);vp.setMuted(false);vp.setVolume(1);
+   vp.play().catch(()=>{muted=true;vp.setMuted(true);icons();vp.play().catch(()=>{})})}).catch(()=>{started=false;mount.innerHTML="";b.textContent="Couldn’t load – tap to retry"})}
+ poster.addEventListener("click",start);shield.addEventListener("click",toggle);pp.addEventListener("click",toggle);
+ mu.addEventListener("click",()=>{if(!vp)return;muted=!muted;vp.setMuted(muted);if(!muted)vp.setVolume(1);icons()});
+ bar.addEventListener("click",e=>{if(!vp)return;const r=bar.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;vp.getDuration().then(d=>vp.setCurrentTime(d*x)).catch(()=>{})});
+ window.__heroPause=()=>{if(vp&&playing)vp.pause()};
+ if("IntersectionObserver"in window)new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)window.__heroPause()}),{threshold:.05}).observe($("#hv"))})();
+/* depth: pointer + scroll drive layered shapes, giant words and the 3D headline */
+(function(){const R=document.documentElement.style,secs=$$("#work,#higgsfield,#social,#contact");
+ addEventListener("pointermove",e=>{R.setProperty("--mx",(e.clientX/innerWidth-.5).toFixed(3));R.setProperty("--my",(e.clientY/innerHeight-.5).toFixed(3))},{passive:true});
+ if(RM||!("IntersectionObserver"in window))return;const vis=new Set();
+ const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)),{rootMargin:"120px"});secs.forEach(x=>io.observe(x));
+ let q=0;const upd=()=>{q=0;vis.forEach(x=>{const r=x.getBoundingClientRect();x.style.setProperty("--p",Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height))).toFixed(3))})};
+ addEventListener("scroll",()=>{if(!q)q=requestAnimationFrame(upd)},{passive:true});upd()})();
+</script>
+<script>
+/* word-by-word heading reveal */
+(function(){if(RM||!("IntersectionObserver"in window))return;const hs=$$("#work h2,#higgsfield h2,#social h2");
+ hs.forEach(h=>{let i=0;h.innerHTML=h.textContent.trim().split(/\s+/).map(w=>'<span class="w"><span style="--i:'+(i++)+'">'+w+'</span></span> ').join("")});
+ const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}}),{threshold:.6});hs.forEach(h=>o.observe(h))})();
+</script>
+<script>
+/* light: a lamp above the page. Things sit in shadow until the light reaches them, and a beam sweeps down each one as you scroll */
+(function(){const R=document.documentElement.style,lamp=$("#lamp");
+ const w=$("#work");if(w&&matchMedia("(pointer:fine)").matches&&!RM)w.addEventListener("pointermove",e=>{const r=w.getBoundingClientRect();w.style.setProperty("--wx",(e.clientX-r.left)+"px");w.style.setProperty("--wy",(e.clientY-r.top)+"px")});
+ if(w&&"IntersectionObserver"in window)new IntersectionObserver(es=>es.forEach(e=>R.setProperty("--lamp",e.isIntersecting?1:.55)),{threshold:.2}).observe(w);
+ if(RM||!("IntersectionObserver"in window))return;
+ const els=$$(".stat,.job,.sk>div,.train,.det li,.card,.tile");els.forEach(e=>e.classList.add("lt"));
+ const vis=new Set(),ease=t=>t*t*(3-2*t);
+ let dh=document.documentElement.scrollHeight;const set=e=>{const H=innerHeight,top=e.getBoundingClientRect().top,end=1-Math.min(1,Math.max(0,(dh-scrollY-H)/(H*.5)));e.style.setProperty("--l",Math.max(end,ease(Math.max(0,Math.min(1,(H*.98-top)/(H*.4))))).toFixed(3))};
+ const io=new IntersectionObserver(es=>{dh=document.documentElement.scrollHeight;es.forEach(x=>{if(x.isIntersecting)vis.add(x.target);else{vis.delete(x.target);set(x.target)}})},{rootMargin:"40px 0px"});
+ els.forEach(e=>{e.style.setProperty("--l",0);io.observe(e)});
+ let q=0;const run=()=>{q=0;dh=document.documentElement.scrollHeight;vis.forEach(set)};
+ addEventListener("scroll",()=>{if(!q)q=requestAnimationFrame(run)},{passive:true});addEventListener("resize",run);run()})();
+</script>
 </body>
 
 </html>
