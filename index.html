@@ -498,10 +498,10 @@ footer{background:#fff;border-top:2px solid var(--ink)}
 .vbar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--red);border-radius:4px}
 .card:focus-visible{outline:3px solid var(--red);outline-offset:4px}
 /* depth layers */
-#work,#higgsfield,#social,#contact{position:relative;overflow:hidden;isolation:isolate}
-#work .wrap,#higgsfield .wrap,#social .wrap,#contact .wrap{position:relative}
+#work,#higgsfield,#social,#salon,#contact{position:relative;overflow:hidden;isolation:isolate}
+#work .wrap,#higgsfield .wrap,#social .wrap,#salon .wrap,#contact .wrap{position:relative}
 .bgword{position:absolute;left:50%;top:4%;z-index:-1;pointer-events:none;white-space:nowrap;font:800 clamp(7rem,26vw,23rem)/.8 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.16);transform:translate3d(-50%,calc(var(--p,0)*-160px),0)}
-#higgsfield .bgword,#social .bgword{-webkit-text-stroke-color:rgba(10,37,48,.12)}
+#higgsfield .bgword,#social .bgword,#salon .bgword{-webkit-text-stroke-color:rgba(10,37,48,.12)}
 .fl{position:absolute;z-index:-1;pointer-events:none;transform:translate3d(calc(var(--mx,0)*var(--d,0)*1px),calc(var(--my,0)*var(--d,0)*1px + var(--p,0)*var(--v,-80)*1px),0) rotate(calc(var(--p,0)*var(--r,90)*1deg))}
 .f1{width:150px;height:150px;border-radius:50%;background:var(--red);right:6%;top:12%;opacity:.9}
 .f2{width:110px;height:110px;border:10px solid var(--teal);left:3%;top:48%}
@@ -582,6 +582,16 @@ h2.in .w>span{transform:none}
 .vp.snd{outline:3px solid var(--red);outline-offset:-3px}
 .js #hero>.wrap>*,.js #hero>.wrap>h1,.pst{animation:none!important}
 body::after{animation:none!important}
+.seek{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:2px solid var(--ink);background:#fff}
+#seek{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--red) var(--p,0%),rgba(10,37,48,.18) var(--p,0%));outline:none;cursor:pointer;margin:0}
+#seek:disabled{opacity:.5;cursor:default}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid var(--ink);cursor:grab}
+#seek::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--red);border:3px solid var(--ink);cursor:grab}
+#seek:focus-visible{outline:3px solid var(--red);outline-offset:6px}
+#sk{font:700 .75rem Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--mute);min-width:6.8em;text-align:right}
+#work .gh{display:inline-block;background:#fff;color:var(--ink);padding:7px 16px;border-radius:999px;margin:44px 0 18px}
+#work .gn{color:#a9c2c8;margin:0 0 6px;max-width:60ch}
+#salon{background:var(--tealT)}
 .pv iframe{opacity:0;transition:opacity .3s}.pv iframe.on{opacity:1}
 .th,.card .pl,.vposter{display:none!important}
 </style>
@@ -660,11 +670,12 @@ body::after{animation:none!important}
     <div class="pwin">
       <div class="pbar" aria-hidden="true"><b></b><span>Naam Foundation &times; Tata Motors</span><em id="ptc">00:00:00:00</em></div>
       <div class="vp" id="hv" role="button" tabindex="0" data-t="Naam Foundation and Tata Motors documentary" data-k="MjhhN2ZiMjg1ZHwwMDMxMjgwNTIxfHY="></div>
+      <div class="seek"><input id="seek" type="range" min="0" max="1000" step="40" value="0" aria-label="Seek through the Naam Foundation video" disabled><span id="sk">00:00 / 00:00</span></div>
     </div>
     <i class="sh s2" style="--d:26;--z:90"></i>
   </div>
   <p class="note" aria-hidden="true">start here<svg width="46" height="40" viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4C20 2 34 12 39 30M30 24l9 8 4-12"/></svg></p>
-  <p class="pcap"><strong>Documentary</strong> for Naam Foundation and Tata Motors, produced for RKC Digital Media.</p>
+  <p class="pcap"><strong>CSR documentary</strong> for Naam Foundation and Tata Motors, produced for RKC Digital Media. Shot and edited by me with the team.</p>
   <div class="art" aria-hidden="true"><canvas id="lens"></canvas><svg viewBox="0 0 400 400"><g class="tk"><circle cx="200" cy="200" r="184" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="3 11"/></g><g class="orb"><circle cx="200" cy="16" r="9" fill="#e10600"/></g><circle cx="200" cy="200" r="150" fill="#fff" stroke="#111" stroke-width="10"/><circle cx="200" cy="200" r="124" fill="#111"/><circle cx="200" cy="200" r="104" fill="none" stroke="#e10600" stroke-width="4"/><g class="ap"><path d="M200 118L236 176L172 166Z" fill="#fff" transform="rotate(0 200 200)"/><path d="M200 118L236 176L172 166Z" fill="#e10600" transform="rotate(60 200 200)"/><path d="M200 118L236 176L172 166Z" fill="#fff" transform="rotate(120 200 200)"/><path d="M200 118L236 176L172 166Z" fill="#e10600" transform="rotate(180 200 200)"/><path d="M200 118L236 176L172 166Z" fill="#fff" transform="rotate(240 200 200)"/><path d="M200 118L236 176L172 166Z" fill="#e10600" transform="rotate(300 200 200)"/></g><circle cx="200" cy="200" r="30" fill="#111" stroke="#fff" stroke-width="3"/><circle class="gl" cx="165" cy="165" r="14" fill="#fff" opacity=".8"/><g fill="none" stroke="#111" stroke-width="6"><path d="M10 50V10H50"/><path d="M350 10H390V50"/><path d="M10 350V390H50"/><path d="M350 390H390V350"/></g><g class="rec"><circle cx="70" cy="34" r="8" fill="#e10600"/></g><text x="86" y="40" font-family="Manrope,system-ui,sans-serif" font-weight="700" font-size="16" fill="#111">REC</text></svg></div>
 </div>
 
@@ -780,35 +791,27 @@ body::after{animation:none!important}
 
     <h2>Selected work</h2>
 
-    <p class="lead">Corporate, podcast, real estate, AI-assisted and salon work, including projects produced during my employment at RKC Digital Media.</p>
+    <p class="lead">CSR documentary, podcast, real estate and AI-assisted work, including projects produced during my employment at RKC Digital Media.</p>
 
-    <div class="tabs" id="tabs"></div>
-
-    <div id="grid">
+    <p class="gn">The Naam Foundation &times; Tata Motors CSR documentary, shot and edited by me with the team, is featured at the top of this page.</p>
+    <h3 class="gh">CSR, podcast &amp; corporate</h3>
+    <div class="grid">
+<div class="card v" role="button" tabindex="0" data-k="ZmE4ODI0ZTljMXw1NzM2NDIwNTIxfHY=" data-c="corp" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Biltrax Podcast Reel</b><i>Podcast reel, shot and edited by me with the team, RKC</i></span></div>
 <div class="card v" role="button" tabindex="0" data-k="fFUwVlItM0Jka253fHk=" data-c="corp" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Corporate After-Party &amp; Event Bytes</b><i>Corporate event, RKC</i></span></div>
-
-<div class="card v" role="button" tabindex="0" data-k="ZmE4ODI0ZTljMXw1NzM2NDIwNTIxfHY=" data-c="corp" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Biltrax Podcast Reel</b><i>Podcast reel edit, RKC</i></span></div>
-
+    </div>
+    <h3 class="gh">Real estate</h3>
+    <div class="grid">
 <div class="card v" role="button" tabindex="0" data-show-after="2026-11-28T00:00:00+05:30" data-k="fDAyNzA5MjA1MjF8dg==" data-c="real" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Houzeo Assignment</b><i>Real estate assignment video</i></span></div>
-
 <div class="card v" role="button" tabindex="0" data-k="fFFkS2JNOGU3VlU5fHk=" data-c="real" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Real Estate Reel 01</b><i>Real estate, RKC</i></span></div>
-
 <div class="card v" role="button" tabindex="0" data-k="fGNhQTA5cXRtaFJofHk=" data-c="real" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Real Estate Reel 02</b><i>Real estate, RKC</i></span></div>
-
 <div class="card v" role="button" tabindex="0" data-k="fHM0WlFJOEstVWt3fHk=" data-c="real" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Real Estate Reel 03</b><i>Real estate, RKC</i></span></div>
-
 <div class="card v" role="button" tabindex="0" data-k="fFFDcmhNckVGV3h4fHk=" data-c="real" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Real Estate Reel 04</b><i>Real estate, RKC</i></span></div>
-
-<div class="card v" role="button" tabindex="0" data-k="fGN2dGpqUmJsb01HfHk=" data-c="ai" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>AI-Enhanced Property Reel 01</b><i>AI-assisted, RKC</i></span></div>
-
-<div class="card v" role="button" tabindex="0" data-k="fGttMjdIUUhmZ1hQfHk=" data-c="ai" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>AI-Enhanced Property Reel 02</b><i>AI-assisted, RKC</i></span></div>
-
-<div class="card v" role="button" tabindex="0" data-k="fElrazRROFBSNndVfHk=" data-c="ai" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>AI-Enhanced Property Reel 03</b><i>AI-assisted, RKC</i></span></div>
-
-<div class="card h" role="button" tabindex="0" data-k="fFlvRGh3enJkUGpPfHk=" data-c="beauty" data-r="h"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Brow Master: Behind the Scenes</b><i>Video editing only, RKC</i></span></div>
-
-<div class="card v" role="button" tabindex="0" data-k="fElPVFFYdlBoTmJZfHk=" data-c="beauty" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Salon Celebration Reel</b><i>Salon, RKC</i></span></div>
-
+    </div>
+    <h3 class="gh">AI-assisted</h3>
+    <div class="grid">
+<div class="card v" role="button" tabindex="0" data-k="fGN2dGpqUmJsb01HfHk=" data-c="ai" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>AI-Enhanced Property Reel 01</b><i>AI-enhanced, edited only from a ready podcast, RKC</i></span></div>
+<div class="card v" role="button" tabindex="0" data-k="fGttMjdIUUhmZ1hQfHk=" data-c="ai" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>AI-Enhanced Property Reel 02</b><i>AI-enhanced, edited only from a ready podcast, RKC</i></span></div>
+<div class="card v" role="button" tabindex="0" data-k="fElrazRROFBSNndVfHk=" data-c="ai" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>AI-Enhanced Property Reel 03</b><i>AI-enhanced, edited only from a ready podcast, RKC</i></span></div>
     </div>
 
   </div>
@@ -870,6 +873,17 @@ body::after{animation:none!important}
 </section>
 
 
+
+<section id="salon"><div class="bgword" aria-hidden="true">SALON</div>
+  <div class="wrap">
+    <h2>Salon and beauty edits</h2>
+    <p class="lead">Video editing only, for salon and beauty content produced at RKC Digital Media.</p>
+    <div class="grid">
+<div class="card h" role="button" tabindex="0" data-k="fFlvRGh3enJkUGpPfHk=" data-c="beauty" data-r="h"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Brow Master: Behind the Scenes</b><i>Video editing only, RKC</i></span></div>
+<div class="card v" role="button" tabindex="0" data-k="fElPVFFYdlBoTmJZfHk=" data-c="beauty" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Salon Celebration Reel</b><i>Video editing only, RKC</i></span></div>
+    </div>
+  </div>
+</section>
 
 <section id="contact"><i class="fl f1" style="--d:-40;--v:-120" aria-hidden="true"></i><i class="fl f2" style="--d:50;--v:140;--r:160" aria-hidden="true"></i><i class="fl f3" style="--d:30;--v:-80;--r:-100" aria-hidden="true"></i>
 
@@ -941,7 +955,6 @@ $$("[data-show-after]").forEach(c=>{const t=new Date(c.dataset.showAfter).getTim
 
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-const TABS=[["all","All"],["corp","Corporate & podcast"],["real","Real estate"],["ai","AI-enhanced"],["beauty","Salon & beauty"]];
 
 
 
@@ -991,18 +1004,6 @@ if(!RM)$$("[data-to]").forEach(e=>{e.textContent="0";io.observe(e)});
 
 
 
-/* work filters */
-
-$("#tabs").innerHTML=TABS.map((t,i)=>`<button type="button" data-f="${t[0]}" class="${i?"":"on"}">${t[1]}</button>`).join("")+'<a class="tl" href="#higgsfield">Higgsfield production &rarr;</a>';
-
-$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-
- $$("#tabs button").forEach(x=>x.classList.toggle("on",x===b));
-
- $$("#grid .card").forEach(c=>{const show=b.dataset.f==="all"||c.dataset.c===b.dataset.f;c.style.display=show?"":"none";c.style.animation="none";c.offsetHeight;c.style.animation=""})});
-
-
-
 /* typewriter */
 
 (function(){const el=$("#tw");if(!el||RM)return;const W=["Videographer","Video Editor"];let i=0,j=0,del=false;el.textContent="";
@@ -1030,8 +1031,17 @@ $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
    if(st.vimeo){p.setMuted(!snd).catch(()=>{});if(snd)p.setVolume(1).catch(()=>{});(st.vis?p.play():p.pause()).catch(()=>{})}
    else{if(snd){p.unMute();p.setVolume(100)}else p.mute();st.vis?p.playVideo():p.pauseVideo()}
   }catch(e){}};
+
+ function seekUI(st,p){const r=$("#seek"),o=$("#sk"),tc=$("#ptc");if(!r)return;let dur=0,drag=false,w;window.__vt=true;
+  const z=x=>String(Math.floor(x)).padStart(2,"0"),mm=t=>z(t/60)+":"+z(t%60),fr=t=>"00:"+z(t/60%60)+":"+z(t%60)+":"+z((t%1)*25);
+  const paintS=t=>{r.style.setProperty("--p",dur?Math.min(100,t/dur*100)+"%":"0%");o.textContent=mm(t)+" / "+mm(dur);if(tc)tc.textContent=fr(t)};
+  p.getDuration().then(d=>{dur=d;r.max=Math.floor(d*1000/40)*40;r.disabled=false;paintS(0)}).catch(()=>{});
+  p.on("timeupdate",d=>{if(drag)return;if(d.duration&&d.duration!==dur){dur=d.duration;r.max=Math.floor(dur*1000/40)*40;r.disabled=false}r.value=d.seconds*1000;paintS(d.seconds)});
+  const end=()=>{drag=false;p.play().catch(()=>{})};
+  r.addEventListener("input",()=>{drag=true;const t=r.value/1000;paintS(t);p.setCurrentTime(t).catch(()=>{});clearTimeout(w);w=setTimeout(end,400)});
+  r.addEventListener("change",()=>{clearTimeout(w);end()})}
  const attach=st=>{if(st.att)return;st.att=true;
-  if(st.vimeo)vmReady.then(()=>{try{const p=new Vimeo.Player(st.f);st.p=p;p.on("playing",()=>reveal(st));p.on("ended",()=>{p.play().catch(()=>{})});p.ready().then(()=>{st.ready=true;sync(st)}).catch(()=>{})}catch(e){}});
+  if(st.vimeo)vmReady.then(()=>{try{const p=new Vimeo.Player(st.f);st.p=p;p.on("playing",()=>reveal(st));if(st.c.id==="hv")seekUI(st,p);p.on("ended",()=>{p.play().catch(()=>{})});p.ready().then(()=>{st.ready=true;sync(st)}).catch(()=>{})}catch(e){}});
   else window.__yt.then(()=>{try{st.p=new YT.Player(st.f,{events:{onReady:()=>{st.ready=true;sync(st)},onStateChange:e=>{if(e.data===1)reveal(st);else if(e.data===0){try{st.p.seekTo(0);st.p.playVideo()}catch(_){}}}}})}catch(e){}})};
  function make(st){return new Promise(res=>{const f=document.createElement("iframe");let done=false;const fin=()=>{if(!done){done=true;res()}};
   f.src=st.vimeo?"https://player.vimeo.com/video/"+st.id+(st.h?"?h="+st.h+"&":"?")+"autoplay=1&muted=1&loop=1&autopause=0&controls=0&playsinline=1&title=0&byline=0&portrait=0&dnt=1&app_id=58479"
@@ -1131,7 +1141,7 @@ $("#yr").textContent=new Date().getFullYear();
   h.addEventListener("pointerleave",()=>{R.setProperty("--py",0);R.setProperty("--px",0)})}
  if(!RM)addEventListener("scroll",()=>R.setProperty("--sc",Math.min(1,scrollY/innerHeight)),{passive:true});
  const tc=$("#ptc"),p=n=>String(Math.floor(n)).padStart(2,"0");
- if(tc&&!RM)setInterval(()=>{const t=performance.now()/1000;tc.textContent="00:"+p(t/60%60)+":"+p(t%60)+":"+p((t%1)*24)},42)})();
+ if(tc&&!RM)setInterval(()=>{if(window.__vt)return;const t=performance.now()/1000;tc.textContent="00:"+p(t/60%60)+":"+p(t%60)+":"+p((t%1)*24)},42)})();
 
 /* real-time 3D lens (three.js): turns with the pointer, grip ring rotates with scroll */
 document.addEventListener("lens",function(){const cv=$("#lens");if(!cv||RM||!window.THREE)return;
@@ -1163,7 +1173,7 @@ document.addEventListener("lens",function(){const cv=$("#lens");if(!cv||RM||!win
 
 <script>
 /* word-by-word heading reveal */
-(function(){if(RM||!("IntersectionObserver"in window))return;const hs=$$("#work h2,#higgsfield h2,#social h2");
+(function(){if(RM||!("IntersectionObserver"in window))return;const hs=$$("#work h2,#higgsfield h2,#social h2,#salon h2");
  hs.forEach(h=>{let i=0;h.innerHTML=h.textContent.trim().split(/\s+/).map(w=>'<span class="w"><span style="--i:'+(i++)+'">'+w+'</span></span> ').join("")});
  const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}}),{threshold:.6});hs.forEach(h=>o.observe(h))})();
 </script>
