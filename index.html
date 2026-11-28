@@ -879,7 +879,7 @@ body::after{animation:none!important}
     <h2>Salon and beauty edits</h2>
     <p class="lead">Video editing only, for salon and beauty content produced at RKC Digital Media.</p>
     <div class="grid">
-<div class="card h" role="button" tabindex="0" data-k="fFlvRGh3enJkUGpPfHk=" data-c="beauty" data-r="h"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Brow Master: Behind the Scenes</b><i>Video editing only, RKC</i></span></div>
+<div class="card h" role="button" tabindex="0" data-k="fDI5OTA1MjA1MjF8dg==" data-c="beauty" data-r="h"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Brow Master: Behind the Scenes</b><i>Video editing only, RKC</i></span></div>
 <div class="card v" role="button" tabindex="0" data-k="fElPVFFYdlBoTmJZfHk=" data-c="beauty" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Salon Celebration Reel</b><i>Video editing only, RKC</i></span></div>
     </div>
   </div>
@@ -1032,30 +1032,39 @@ if(!RM)$$("[data-to]").forEach(e=>{e.textContent="0";io.observe(e)});
    else{if(snd){p.unMute();p.setVolume(100)}else p.mute();st.vis?p.playVideo():p.pauseVideo()}
   }catch(e){}};
 
- function seekUI(st,p){const r=$("#seek"),o=$("#sk"),tc=$("#ptc");if(!r)return;let dur=0,drag=false,w;window.__vt=true;
+ function seekUI(st,p){const r=$("#seek"),o=$("#sk"),tc=$("#ptc");if(!r)return;window.__vt=true;st.hp=p;
   const z=x=>String(Math.floor(x)).padStart(2,"0"),mm=t=>z(t/60)+":"+z(t%60),fr=t=>"00:"+z(t/60%60)+":"+z(t%60)+":"+z((t%1)*25);
-  const paintS=t=>{r.style.setProperty("--p",dur?Math.min(100,t/dur*100)+"%":"0%");o.textContent=mm(t)+" / "+mm(dur);if(tc)tc.textContent=fr(t)};
-  p.getDuration().then(d=>{dur=d;r.max=Math.floor(d*1000/40)*40;r.disabled=false;paintS(0)}).catch(()=>{});
-  p.on("timeupdate",d=>{if(drag)return;if(d.duration&&d.duration!==dur){dur=d.duration;r.max=Math.floor(dur*1000/40)*40;r.disabled=false}r.value=d.seconds*1000;paintS(d.seconds)});
-  const end=()=>{drag=false;p.play().catch(()=>{})};
-  r.addEventListener("input",()=>{drag=true;const t=r.value/1000;paintS(t);p.setCurrentTime(t).catch(()=>{});clearTimeout(w);w=setTimeout(end,400)});
-  r.addEventListener("change",()=>{clearTimeout(w);end()})}
+  const S2=st.sk||(st.sk={dur:0,drag:false,w:0});
+  const paintS=t=>{r.style.setProperty("--p",S2.dur?Math.min(100,t/S2.dur*100)+"%":"0%");o.textContent=mm(t)+" / "+mm(S2.dur);if(tc)tc.textContent=fr(t)};
+  const setDur=d=>{if(!d)return;S2.dur=d;r.max=Math.floor(d*1000/40)*40;r.disabled=false};
+  p.getDuration().then(d=>{setDur(d);paintS(0)}).catch(()=>{});
+  p.on("timeupdate",d=>{if(S2.drag)return;setDur(d.duration);r.value=d.seconds*1000;paintS(d.seconds)});
+  if(S2.bound)return;S2.bound=true;
+  const end=()=>{S2.drag=false;st.hp.play().catch(()=>{})};
+  r.addEventListener("input",()=>{S2.drag=true;const t=r.value/1000;paintS(t);st.hp.setCurrentTime(t).catch(()=>{});clearTimeout(S2.w);S2.w=setTimeout(end,400)});
+  r.addEventListener("change",()=>{clearTimeout(S2.w);end()})}
  const attach=st=>{if(st.att)return;st.att=true;
-  if(st.vimeo)vmReady.then(()=>{try{const p=new Vimeo.Player(st.f);st.p=p;p.on("playing",()=>reveal(st));if(st.c.id==="hv")seekUI(st,p);p.on("ended",()=>{p.play().catch(()=>{})});p.ready().then(()=>{st.ready=true;sync(st)}).catch(()=>{})}catch(e){}});
-  else window.__yt.then(()=>{try{st.p=new YT.Player(st.f,{events:{onReady:()=>{st.ready=true;sync(st)},onStateChange:e=>{if(e.data===1)reveal(st);else if(e.data===0){try{st.p.seekTo(0);st.p.playVideo()}catch(_){}}}}})}catch(e){}})};
- function make(st){return new Promise(res=>{const f=document.createElement("iframe");let done=false;const fin=()=>{if(!done){done=true;res()}};
-  f.src=st.vimeo?"https://player.vimeo.com/video/"+st.id+(st.h?"?h="+st.h+"&":"?")+"autoplay=1&muted=1&loop=1&autopause=0&controls=0&playsinline=1&title=0&byline=0&portrait=0&dnt=1&app_id=58479"
-   :"https://www.youtube.com/embed/"+st.id+"?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist="+st.id+"&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&fs=0&iv_load_policy=3"+(ORIGIN?"&origin="+encodeURIComponent(ORIGIN):"");
-  f.title=st.title;f.tabIndex=-1;f.allow="autoplay; encrypted-media; picture-in-picture";f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
-  f.onload=()=>{attach(st);fin();setTimeout(()=>{if(!f.classList.contains("on"))reveal(st)},7000)};
-  setTimeout(fin,6000);st.f=f;st.pv.appendChild(f)})}
+  if(st.vimeo)vmReady.then(()=>{try{const p=new Vimeo.Player(st.f);st.p=p;p.on("playing",()=>reveal(st));p.on("error",()=>{st.err=true;st.retry&&st.retry()});if(st.c.id==="hv")seekUI(st,p);p.on("ended",()=>{p.play().catch(()=>{})});p.ready().then(()=>{st.ready=true;sync(st)}).catch(()=>{})}catch(e){}});
+  else window.__yt.then(()=>{try{st.p=new YT.Player(st.f,{events:{onError:()=>{st.err=true;st.retry&&st.retry()},onReady:()=>{st.ready=true;sync(st)},onStateChange:e=>{if(e.data===1)reveal(st);else if(e.data===0){try{st.p.seekTo(0);st.p.playVideo()}catch(_){}}}}})}catch(e){}})};
+ const urlFor=(st,n)=>{
+  if(st.vimeo)return"https://player.vimeo.com/video/"+st.id+(st.h?"?h="+st.h+"&":"?")+"autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1&controls=0&playsinline=1&title=0&byline=0&portrait=0"+(n===0?"&dnt=1":"");
+  return"https://www."+(n===1?"youtube-nocookie":"youtube")+".com/embed/"+st.id+"?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist="+st.id+"&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&fs=0&iv_load_policy=3"+(ORIGIN&&n!==2?"&origin="+encodeURIComponent(ORIGIN):"")};
+ function make(st){return new Promise(res=>{let done=false,n=0;const fin=()=>{if(!done){done=true;res()}};
+  const build=()=>{if(st.f)st.f.remove();st.p=null;st.ready=false;st.att=false;st.err=false;
+   const f=document.createElement("iframe");f.src=urlFor(st,n);
+   f.title=st.title;f.tabIndex=-1;f.allow="autoplay; fullscreen; encrypted-media; picture-in-picture";f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
+   f.onload=()=>{attach(st);fin();setTimeout(()=>{if(st.f===f&&!st.err&&!f.classList.contains("on"))reveal(st)},7000)};
+   st.f=f;st.pv.appendChild(f)};
+  /* if a player reports an error (video "unavailable"), rebuild it with different embed settings, up to 2 times */
+  st.retry=()=>{if(n>=2||st.retrying)return;st.retrying=true;n++;setTimeout(()=>{st.retrying=false;build()},1200*n)};
+  setTimeout(fin,6000);build()})}
  cells.forEach(c=>{const st={c,...dec(c.dataset.k),title:c.dataset.t||c.querySelector("b").textContent,vis:false,f:null,p:null,ready:false,att:false};
   st.pv=document.createElement("span");st.pv.className="pv";c.insertBefore(st.pv,c.firstChild);
   st.b=document.createElement("span");st.b.className="st";st.b.setAttribute("aria-hidden","true");c.appendChild(st.b);c.classList.add("pvon");S.set(c,st);paint(st)});
  const setSound=(st,on)=>{if(on){const o=audible;audible=st;if(o&&o!==st){paint(o);sync(o)}}else if(audible===st)audible=null;paint(st);sync(st)};
  /* load everything right away: hero first, then what is on screen, then the rest, 4 at a time */
  const order=[...cells].sort((a,b)=>(a.id==="hv"?-1:0)-(b.id==="hv"?-1:0)||((a.getBoundingClientRect().top<innerHeight?0:1)-(b.getBoundingClientRect().top<innerHeight?0:1)));
- let idx=0,active=0;const pump=()=>{while(active<4&&idx<order.length){const st=S.get(order[idx++]);active++;make(st).then(()=>{active--;pump()})}};pump();
+ let idx=0,active=0;const pump=()=>{while(active<3&&idx<order.length){const st=S.get(order[idx++]);active++;make(st).then(()=>{active--;pump()})}};pump();
  if("IntersectionObserver"in window){
   const see=new IntersectionObserver(es=>es.forEach(e=>{const st=S.get(e.target),v=e.isIntersecting;if(v===st.vis)return;st.vis=v;if(!v&&audible===st){audible=null;paint(st)}sync(st)}),{rootMargin:"-62px 0px 0px 0px"});
   cells.forEach(c=>see.observe(c))}
