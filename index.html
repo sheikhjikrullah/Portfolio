@@ -594,6 +594,47 @@ body::after{animation:none!important}
 #salon{background:var(--tealT)}
 .pv iframe{opacity:0;transition:opacity .3s}.pv iframe.on{opacity:1}
 .th,.card .pl,.vposter{display:none!important}
+/* ===== v7: responsive fixes (phones to 4K TVs) =====
+   Root cause of the broken Higgsfield section: the v4 rule ".hf{grid-template-columns:minmax(220px,300px) 1fr}"
+   came AFTER the mobile rule and overrode it, so phones kept two columns and "How it was made" was squeezed to ~65px.
+   Everything below is the corrected, order-safe version. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+img,video,iframe,canvas,svg{max-width:100%}
+.wrap{max-width:70rem}
+/* grid children may shrink instead of forcing the page wider */
+.hl,.hfs,.hf>*,.two>*,.tiles>*,#hero>.wrap>*{min-width:0}
+/* higgsfield: video + steps */
+.hf{grid-template-columns:minmax(220px,18.75rem) minmax(0,1fr)}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile h4,.tile p{overflow-wrap:break-word}
+@media(max-width:900px){
+  .hf{grid-template-columns:minmax(0,1fr);gap:32px}
+  #higgsfield .hf .card{position:static;width:min(100%,340px);max-width:340px;margin:0 auto}
+  #hero>.wrap{grid-template-columns:minmax(0,1fr)}
+  #hero h1{font-size:clamp(2.6rem,12vw,5.2rem)}
+}
+@media(max-width:760px){
+  .tiles{grid-template-columns:minmax(0,1fr)}
+  .tile{min-height:0}
+  .tile .cv{padding:12px}
+  .tile .cv b{font-size:3.4rem}
+  .tile .bd{padding:20px}
+  .cta .btn{padding:12px 20px}
+}
+@media(max-width:380px){
+  .wrap{padding:0 18px}
+  .cta .btn{flex:1 1 100%;justify-content:center}
+  .pcap{font-size:.9rem}
+  nav .logo{font-size:1.15rem}
+}
+/* short landscape phones */
+@media(max-height:480px) and (orientation:landscape){#hero{min-height:0}}
+/* large monitors and TVs: scale type and layout up instead of leaving a small column in a sea of space */
+@media(min-width:1920px){html{font-size:112.5%}}
+@media(min-width:2560px){html{font-size:150%}}
+@media(min-width:3200px){html{font-size:200%}}
 </style>
 </head>
 
