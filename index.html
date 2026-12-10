@@ -661,6 +661,11 @@ img,video,iframe,canvas,svg{max-width:100%}
 #work2 .gh{display:inline-block;background:#fff;color:var(--ink);padding:7px 16px;border-radius:999px;margin:0 0 18px}
 #work2 .card{border-color:#fff;box-shadow:6px 6px 0 var(--red)}
 #work2 .card:hover,#work2 .card.snd{border-color:#fff;box-shadow:9px 9px 0 var(--teal)}
+/* v8: videos only - no YouTube title, channel name or logo, no seek bar, titles only */
+.pv{overflow:hidden}
+.pv iframe.yt{position:absolute;left:0;top:-64px;width:100%;height:calc(100% + 128px)!important}
+.card .meta i{display:none}
+.seek{display:none!important}
 </style>
 </head>
 
@@ -737,7 +742,6 @@ img,video,iframe,canvas,svg{max-width:100%}
     <div class="pwin">
       <div class="pbar" aria-hidden="true"><b></b><span>Naam Foundation &times; Tata Motors</span><em id="ptc">00:00:00:00</em></div>
       <div class="vp" id="hv" role="button" tabindex="0" data-t="Naam Foundation and Tata Motors documentary" data-k="fFUwTmRuT084MkthfHk="></div>
-      <div class="seek"><input id="seek" type="range" min="0" max="1000" step="40" value="0" aria-label="Seek through the Naam Foundation video" disabled><span id="sk">00:00 / 00:00</span></div>
     </div>
     <i class="sh s2" style="--d:26;--z:90"></i>
   </div>
@@ -1119,32 +1123,24 @@ if(!RM)$$("[data-to]").forEach(e=>{e.textContent="0";io.observe(e)});
  /* push the wanted state (muted/unmuted, playing/paused) to the player */
  const sync=st=>{if(!st.ready||!st.p)return;const snd=audible===st,p=st.p;
   try{
-   if(st.vimeo){p.setMuted(!snd).catch(()=>{});if(snd)p.setVolume(1).catch(()=>{});(st.vis?p.play():p.pause()).catch(()=>{})}
-   else{if(snd){p.unMute();p.setVolume(100)}else p.mute();st.vis?p.playVideo():p.pauseVideo()}
+   if(st.vimeo){p.setMuted(!snd).catch(()=>{});if(snd)p.setVolume(1).catch(()=>{});p.play().catch(()=>{})}
+   else{if(snd){p.unMute();p.setVolume(100)}else p.mute();p.playVideo()}
   }catch(e){}};
 
- function seekUI(st,p){const r=$("#seek"),o=$("#sk"),tc=$("#ptc");if(!r)return;window.__vt=true;st.hp=p;
-  const z=x=>String(Math.floor(x)).padStart(2,"0"),mm=t=>z(t/60)+":"+z(t%60),fr=t=>"00:"+z(t/60%60)+":"+z(t%60)+":"+z((t%1)*25);
-  const S2=st.sk||(st.sk={dur:0,drag:false,w:0});
-  const paintS=t=>{r.style.setProperty("--p",S2.dur?Math.min(100,t/S2.dur*100)+"%":"0%");o.textContent=mm(t)+" / "+mm(S2.dur);if(tc)tc.textContent=fr(t)};
-  const setDur=d=>{if(!d)return;S2.dur=d;r.max=Math.floor(d*1000/40)*40;r.disabled=false};
-  p.getDuration().then(d=>{setDur(d);paintS(0)}).catch(()=>{});
-  p.on("timeupdate",d=>{if(S2.drag)return;setDur(d.duration);r.value=d.seconds*1000;paintS(d.seconds)});
-  if(S2.bound)return;S2.bound=true;
-  const end=()=>{S2.drag=false;st.hp.play().catch(()=>{})};
-  r.addEventListener("input",()=>{S2.drag=true;const t=r.value/1000;paintS(t);st.hp.setCurrentTime(t).catch(()=>{});clearTimeout(S2.w);S2.w=setTimeout(end,400)});
-  r.addEventListener("change",()=>{clearTimeout(S2.w);end()})}
+ function seekUI(st,p){const tc=$("#ptc");if(!tc)return;
+  const z=x=>String(Math.floor(x)).padStart(2,"0"),fr=t=>"00:"+z(t/60%60)+":"+z(t%60)+":"+z((t%1)*25);
+  p.on("timeupdate",d=>{tc.textContent=fr(d.seconds)})}
  const attach=st=>{if(st.att)return;st.att=true;
-  if(st.vimeo)vmReady.then(()=>{try{const p=new Vimeo.Player(st.f);st.p=p;p.on("playing",()=>reveal(st));p.on("error",()=>{st.err=true;st.retry&&st.retry()});if(st.c.id==="hv")seekUI(st,p);p.on("ended",()=>{p.play().catch(()=>{})});p.ready().then(()=>{st.ready=true;sync(st)}).catch(()=>{})}catch(e){}});
-  else window.__yt.then(()=>{try{st.p=new YT.Player(st.f,{events:{onError:()=>{st.err=true;st.retry&&st.retry()},onReady:()=>{st.ready=true;sync(st)},onStateChange:e=>{if(e.data===1)reveal(st);else if(e.data===0){try{st.p.seekTo(0);st.p.playVideo()}catch(_){}}}}})}catch(e){}})};
+  if(st.vimeo)vmReady.then(()=>{try{const p=new Vimeo.Player(st.f);st.p=p;p.on("playing",()=>reveal(st));p.on("error",()=>{st.err=true;st.retry&&st.retry()});if(st.c.id==="hv")seekUI(st,p);p.on("ended",()=>{p.play().catch(()=>{})});p.on("pause",()=>{p.play().catch(()=>{})});p.ready().then(()=>{st.ready=true;sync(st)}).catch(()=>{})}catch(e){}});
+  else window.__yt.then(()=>{try{st.p=new YT.Player(st.f,{events:{onError:()=>{st.err=true;st.retry&&st.retry()},onReady:()=>{st.ready=true;sync(st)},onStateChange:e=>{if(e.data===1)reveal(st);else if(e.data===0){try{st.p.seekTo(0);st.p.playVideo()}catch(_){}}else if(e.data===2||e.data===5||e.data===-1){try{st.p.playVideo()}catch(_){}}}}})}catch(e){}})};
  const urlFor=(st,n)=>{
   if(st.vimeo)return"https://player.vimeo.com/video/"+st.id+(st.h?"?h="+st.h+"&":"?")+"autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1&controls=0&playsinline=1&title=0&byline=0&portrait=0"+(n===0?"&dnt=1":"");
   return"https://www."+(n===1?"youtube-nocookie":"youtube")+".com/embed/"+st.id+"?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist="+st.id+"&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&fs=0&iv_load_policy=3"+(ORIGIN&&n!==2?"&origin="+encodeURIComponent(ORIGIN):"")};
  function make(st){return new Promise(res=>{let done=false,n=0;const fin=()=>{if(!done){done=true;res()}};
   const build=()=>{if(st.f)st.f.remove();st.p=null;st.ready=false;st.att=false;st.err=false;
    const f=document.createElement("iframe");f.src=urlFor(st,n);
-   f.title=st.title;f.tabIndex=-1;f.allow="autoplay; fullscreen; encrypted-media; picture-in-picture";f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
-   f.onload=()=>{attach(st);fin();setTimeout(()=>{if(st.f===f&&!st.err&&!f.classList.contains("on"))reveal(st)},7000)};
+   f.title=st.title;f.tabIndex=-1;if(!st.vimeo)f.className="yt";f.allow="autoplay; fullscreen; encrypted-media; picture-in-picture";f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
+   f.onload=()=>{attach(st);fin()};
    st.f=f;st.pv.appendChild(f)};
   /* if a player reports an error (video "unavailable"), rebuild it with different embed settings, up to 2 times */
   st.retry=()=>{if(n>=2||st.retrying)return;st.retrying=true;n++;setTimeout(()=>{st.retrying=false;build()},1200*n)};
