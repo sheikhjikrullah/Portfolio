@@ -21,7 +21,7 @@
 <script>window.__yt=new Promise(function(r){window.onYouTubeIframeAPIReady=r})</script>
 <script async src="https://www.youtube.com/iframe_api"></script>
 <script async src="https://player.vimeo.com/api/player.js"></script>
-<link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://player.vimeo.com"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://player.vimeo.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://s.ytimg.com"><link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://f.vimeocdn.com"><link rel="preconnect" href="https://i.vimeocdn.com"><link rel="preconnect" href="https://www.google.com"><link rel="preconnect" href="https://fonts.googleapis.com">
 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -665,6 +665,8 @@ img,video,iframe,canvas,svg{max-width:100%}
 .pv{overflow:hidden}
 .ai-videos{grid-template-columns:repeat(3,minmax(0,300px))!important;align-items:start}
 @media(max-width:620px){.ai-videos{grid-template-columns:minmax(0,300px)!important}}
+#seek:disabled{opacity:.35}
+.pv iframe{visibility:hidden}.pv iframe.on{visibility:visible}
 .pv iframe.yt{position:absolute;left:0;top:-64px;width:100%;height:calc(100% + 128px)!important}
 .card .meta i{display:none}
 </style>
@@ -887,7 +889,7 @@ img,video,iframe,canvas,svg{max-width:100%}
     <p class="gn">The Naam Foundation &times; Tata Motors CSR documentary, shot and edited by me with the team, is featured at the top of this page.</p>
     <h3 class="gh">CSR, podcast &amp; corporate</h3>
     <div class="grid">
-<div class="card v" role="button" tabindex="0" data-k="ZmE4ODI0ZTljMXw1NzM2NDIwNTIxfHY=" data-c="corp" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Biltrax Podcast Reel</b><i>Podcast reel, shot by the team, edited only by me, RKC</i></span></div>
+<div class="card v" role="button" tabindex="0" data-k="fE05NUJEaFdfVTM3fHk=" data-c="corp" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Biltrax Podcast Reel</b><i>Podcast reel, shot by the team, edited only by me, RKC</i></span></div>
 <div class="card v" role="button" tabindex="0" data-k="fFUwVlItM0Jka253fHk=" data-c="corp" data-r="v"><span class="th"></span><span class="pl" aria-hidden="true">&#9654;</span><span class="meta"><b>Corporate After-Party &amp; Event Bytes</b><i>Corporate event, shot and edited by me, RKC</i></span></div>
     </div>
   </div>
@@ -1113,7 +1115,7 @@ if(!RM)$$("[data-to]").forEach(e=>{e.textContent="0";io.observe(e)});
 
 
 
-/* videos: all loop muted and start loading immediately (queued); sound only on click; reclick or scroll-away mutes again */
+/* videos: always looping, muted until clicked; click only toggles sound; YouTube/Vimeo UI is never shown (player hidden unless actually playing) */
 (function(){
  const cells=$$(".card,#hv"),S=new Map(),ORIGIN=/^https?:/.test(location.protocol)?location.origin:"";let audible=null;
  const dec=k=>{const p=atob(k).split("").reverse().join("").split("|");return{vimeo:p[0]==="v",id:p[1],h:p[2]}};
@@ -1121,51 +1123,77 @@ if(!RM)$$("[data-to]").forEach(e=>{e.textContent="0";io.observe(e)});
   SPK={on:SV('<path d="M3 9v6h4l5 4V5L7 9H3z" stroke="none"/><path d="M15.5 8.5a5 5 0 010 7" fill="none"/>'),off:SV('<path d="M3 9v6h4l5 4V5L7 9H3z" stroke="none"/><path d="M16 9l5 6M21 9l-5 6" fill="none"/>')};
  const vmReady=new Promise(r=>{(function c(){window.Vimeo&&window.Vimeo.Player?r():setTimeout(c,60)})()});
  const paint=st=>{const on=audible===st;st.c.classList.toggle("snd",on);st.b.innerHTML=on?SPK.on:SPK.off;st.c.setAttribute("aria-label",st.title+(on?". Sound on":". Sound off"))};
- const reveal=st=>{if(st.f){st.f.classList.add("on");st.c.classList.add("live")}};
- /* push the wanted state (muted/unmuted, playing/paused) to the player */
+ /* show the player only while it is really playing, so no play button, thumbnail, title or logo is ever visible */
+ const show=(st,on)=>{if(st.f)st.f.classList.toggle("on",on);st.c.classList.toggle("live",on)};
+ const play=st=>{const p=st.p;if(!p||!st.ready)return;try{st.vimeo?p.play().catch(()=>{}):p.playVideo()}catch(e){}};
  const sync=st=>{if(!st.ready||!st.p)return;const snd=audible===st,p=st.p;
-  try{
-   if(st.vimeo){p.setMuted(!snd).catch(()=>{});if(snd)p.setVolume(1).catch(()=>{});p.play().catch(()=>{})}
-   else{if(snd){p.unMute();p.setVolume(100)}else p.mute();p.playVideo()}
-  }catch(e){}};
+  try{if(st.vimeo){p.setMuted(!snd).catch(()=>{});if(snd)p.setVolume(1).catch(()=>{})}else{if(snd){p.unMute();p.setVolume(100)}else p.mute()}}catch(e){}
+  play(st)};
 
- function seekUI(st,p){const r=$("#seek"),o=$("#sk"),tc=$("#ptc");if(!r)return;window.__vt=true;st.hp=p;
+ /* Naam video timeline: click or drag to any time, hover shows the time */
+ function timeline(st){const r=$("#seek"),o=$("#sk"),tc=$("#ptc");if(!r||st.tl)return;st.tl=true;
   const z=x=>String(Math.floor(x)).padStart(2,"0"),mm=t=>z(t/60)+":"+z(t%60),fr=t=>"00:"+z(t/60%60)+":"+z(t%60)+":"+z((t%1)*25);
-  const S2=st.sk||(st.sk={dur:0,drag:false,w:0});
-  const paintS=t=>{r.style.setProperty("--p",S2.dur?Math.min(100,t/S2.dur*100)+"%":"0%");o.textContent=mm(t)+" / "+mm(S2.dur);if(tc)tc.textContent=fr(t)};
-  const setDur=d=>{if(!d)return;S2.dur=d;r.max=Math.floor(d*1000/40)*40;r.disabled=false};
-  p.getDuration().then(d=>{setDur(d);paintS(0)}).catch(()=>{});
-  p.on("timeupdate",d=>{if(S2.drag)return;setDur(d.duration);r.value=d.seconds*1000;paintS(d.seconds)});
-  if(S2.bound)return;S2.bound=true;
-  const end=()=>{S2.drag=false;st.hp.play().catch(()=>{})};
-  r.addEventListener("input",()=>{S2.drag=true;const t=r.value/1000;paintS(t);st.hp.setCurrentTime(t).catch(()=>{});clearTimeout(S2.w);S2.w=setTimeout(end,400)});
-  r.addEventListener("change",()=>{clearTimeout(S2.w);end()})}
+  let dur=0,drag=false,w=0;
+  const getT=()=>{try{return st.vimeo?(st.vt||0):(st.p.getCurrentTime()||0)}catch(e){return 0}};
+  const getD=()=>{try{return st.vimeo?(st.vd||0):(st.p.getDuration()||0)}catch(e){return 0}};
+  const paintS=t=>{r.style.setProperty("--p",dur?Math.min(100,t/dur*100)+"%":"0%");o.textContent=mm(t)+" / "+mm(dur);if(tc)tc.textContent=fr(t)};
+  const seekTo=t=>{try{st.vimeo?st.p.setCurrentTime(t).catch(()=>{}):st.p.seekTo(t,true)}catch(e){}};
+  r.step="any";
+  setInterval(()=>{if(drag)return;const d=getD();if(d>0&&Math.abs(d-dur)>.01){dur=d;r.max=d;r.disabled=false}const t=getT();if(dur)r.value=t;paintS(t)},200);
+  const end=()=>{drag=false;play(st)};
+  r.addEventListener("input",()=>{drag=true;const t=+r.value;paintS(t);seekTo(t);clearTimeout(w);w=setTimeout(end,400)});
+  r.addEventListener("change",()=>{clearTimeout(w);seekTo(+r.value);end()});
+  r.addEventListener("pointermove",e=>{if(!dur)return;const b=r.getBoundingClientRect();r.title=mm(Math.max(0,Math.min(1,(e.clientX-b.left)/b.width))*dur)})}
+
  const attach=st=>{if(st.att)return;st.att=true;
-  if(st.vimeo)vmReady.then(()=>{try{const p=new Vimeo.Player(st.f);st.p=p;p.on("playing",()=>reveal(st));p.on("error",()=>{st.err=true;st.retry&&st.retry()});if(st.c.id==="hv")seekUI(st,p);p.on("ended",()=>{p.play().catch(()=>{})});p.on("pause",()=>{p.play().catch(()=>{})});p.ready().then(()=>{st.ready=true;sync(st)}).catch(()=>{})}catch(e){}});
-  else window.__yt.then(()=>{try{st.p=new YT.Player(st.f,{events:{onError:()=>{st.err=true;st.retry&&st.retry()},onReady:()=>{st.ready=true;sync(st)},onStateChange:e=>{if(e.data===1)reveal(st);else if(e.data===0){try{st.p.seekTo(0);st.p.playVideo()}catch(_){}}else if(e.data===2||e.data===5||e.data===-1){try{st.p.playVideo()}catch(_){}}}}})}catch(e){}})};
+  if(st.vimeo)vmReady.then(()=>{try{const p=new Vimeo.Player(st.f);st.p=p;
+   p.on("playing",()=>show(st,true));
+   p.on("timeupdate",d=>{st.vt=d.seconds;st.vd=d.duration;if(d.seconds>0)show(st,true)});
+   p.on("pause",()=>{show(st,false);setTimeout(()=>play(st),60)});
+   p.on("ended",()=>{p.setCurrentTime(0).catch(()=>{});play(st)});
+   p.on("error",()=>{st.err=true;st.retry&&st.retry()});
+   p.ready().then(()=>{st.ready=true;sync(st);if(st.c.id==="hv")timeline(st)}).catch(()=>{})}catch(e){}});
+  else window.__yt.then(()=>{try{st.p=new YT.Player(st.f,{events:{
+   onError:()=>{st.err=true;st.retry&&st.retry()},
+   onReady:()=>{st.ready=true;sync(st);if(st.c.id==="hv")timeline(st)},
+   onStateChange:e=>{const d=e.data;
+    if(d===1)show(st,true);
+    else if(d===0){show(st,false);try{st.p.seekTo(0,true);st.p.playVideo()}catch(_){}}
+    else if(d===2||d===5||d===-1){show(st,false);play(st)}}}})}catch(e){}})};
+
  const urlFor=(st,n)=>{
-  if(st.vimeo)return"https://player.vimeo.com/video/"+st.id+(st.h?"?h="+st.h+"&":"?")+"autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1&controls=0&playsinline=1&title=0&byline=0&portrait=0"+(n===0?"&dnt=1":"");
-  return"https://www."+(n===1?"youtube-nocookie":"youtube")+".com/embed/"+st.id+"?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist="+st.id+"&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&fs=0&iv_load_policy=3"+(ORIGIN&&n!==2?"&origin="+encodeURIComponent(ORIGIN):"")};
+  if(st.vimeo)return"https://player.vimeo.com/video/"+st.id+(st.h?"?h="+st.h+"&":"?")+"autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1&controls=0&playsinline=1&title=0&byline=0&portrait=0&keyboard=0&pip=0&quality=auto"+(n===0?"&dnt=1":"");
+  return"https://www."+(n===1?"youtube-nocookie":"youtube")+".com/embed/"+st.id+"?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist="+st.id+"&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0"+(ORIGIN&&n!==2?"&origin="+encodeURIComponent(ORIGIN):"")};
  function make(st){return new Promise(res=>{let done=false,n=0;const fin=()=>{if(!done){done=true;res()}};
-  const build=()=>{if(st.f)st.f.remove();st.p=null;st.ready=false;st.att=false;st.err=false;
+  const build=()=>{if(st.f)st.f.remove();show(st,false);st.p=null;st.ready=false;st.att=false;st.err=false;
    const f=document.createElement("iframe");f.src=urlFor(st,n);
-   f.title=st.title;f.tabIndex=-1;if(!st.vimeo)f.className="yt";f.allow="autoplay; fullscreen; encrypted-media; picture-in-picture";f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
+   f.title=st.title;f.tabIndex=-1;if(!st.vimeo)f.className="yt";f.allow="autoplay; encrypted-media; picture-in-picture";f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
    f.onload=()=>{attach(st);fin()};
    st.f=f;st.pv.appendChild(f)};
   /* if a player reports an error (video "unavailable"), rebuild it with different embed settings, up to 2 times */
-  st.retry=()=>{if(n>=2||st.retrying)return;st.retrying=true;n++;setTimeout(()=>{st.retrying=false;build()},1200*n)};
-  setTimeout(fin,6000);build()})}
- cells.forEach(c=>{const st={c,...dec(c.dataset.k),title:c.dataset.t||c.querySelector("b").textContent,vis:false,f:null,p:null,ready:false,att:false};
+  st.retry=()=>{if(n>=2||st.retrying)return;st.retrying=true;n++;setTimeout(()=>{st.retrying=false;build()},800*n)};
+  setTimeout(fin,4000);build()})}
+
+ cells.forEach(c=>{const st={c,...dec(c.dataset.k),title:c.dataset.t||c.querySelector("b").textContent,f:null,p:null,ready:false,att:false};
   st.pv=document.createElement("span");st.pv.className="pv";c.insertBefore(st.pv,c.firstChild);
   st.b=document.createElement("span");st.b.className="st";st.b.setAttribute("aria-hidden","true");c.appendChild(st.b);c.classList.add("pvon");S.set(c,st);paint(st)});
  const setSound=(st,on)=>{if(on){const o=audible;audible=st;if(o&&o!==st){paint(o);sync(o)}}else if(audible===st)audible=null;paint(st);sync(st)};
- /* load everything right away: hero first, then what is on screen, then the rest, 4 at a time */
- const order=[...cells].sort((a,b)=>(a.id==="hv"?-1:0)-(b.id==="hv"?-1:0)||((a.getBoundingClientRect().top<innerHeight?0:1)-(b.getBoundingClientRect().top<innerHeight?0:1)));
- let idx=0,active=0;const pump=()=>{while(active<3&&idx<order.length){const st=S.get(order[idx++]);active++;make(st).then(()=>{active--;pump()})}};pump();
+
+ /* faster loading: always load the video nearest to the screen next (Naam first), 4 at a time */
+ const pending=new Set(cells);let active=0;
+ const dist=c=>{if(c.id==="hv")return-1e9;if(!c.offsetParent)return 1e12;const r=c.getBoundingClientRect();return r.bottom<0?-r.bottom:Math.max(0,r.top-innerHeight)};
+ const pump=()=>{while(active<4&&pending.size){let best=null,bd=Infinity;pending.forEach(c=>{const d=dist(c);if(d<bd){bd=d;best=c}});pending.delete(best);active++;make(S.get(best)).then(()=>{active--;pump()})}};
+ pump();
+
+ /* keep everything playing: if the browser blocked autoplay, start again on the first touch/scroll/key, and check every 3s */
+ let lastKick=0;const kick=()=>{const t=Date.now();if(t-lastKick<800)return;lastKick=t;S.forEach(st=>{if(st.ready&&!st.c.classList.contains("live"))play(st)})};
+ ["pointerdown","touchstart","keydown","scroll","wheel"].forEach(ev=>addEventListener(ev,kick,{passive:true}));
+ setInterval(()=>{lastKick=0;kick()},3000);
+
+ /* scrolling a video off screen turns its sound off again (video keeps playing) */
  if("IntersectionObserver"in window){
-  const see=new IntersectionObserver(es=>es.forEach(e=>{const st=S.get(e.target),v=e.isIntersecting;if(v===st.vis)return;st.vis=v;if(!v&&audible===st){audible=null;paint(st)}sync(st)}),{rootMargin:"-62px 0px 0px 0px"});
+  const see=new IntersectionObserver(es=>es.forEach(e=>{const st=S.get(e.target);if(!e.isIntersecting&&audible===st){audible=null;paint(st);sync(st)}}),{rootMargin:"-62px 0px 0px 0px"});
   cells.forEach(c=>see.observe(c))}
- else cells.forEach(c=>{S.get(c).vis=true});
  document.addEventListener("contextmenu",e=>{if(e.target.closest(".card,#hv"))e.preventDefault()});
  document.addEventListener("keydown",e=>{const c=(e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest(".card,#hv");if(c&&c===e.target){e.preventDefault();c.click()}});
  document.addEventListener("click",e=>{const c=e.target.closest(".card,#hv");if(!c||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;const st=S.get(c);if(!st)return;
