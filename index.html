@@ -663,9 +663,10 @@ img,video,iframe,canvas,svg{max-width:100%}
 #work2 .card:hover,#work2 .card.snd{border-color:#fff;box-shadow:9px 9px 0 var(--teal)}
 /* v8: videos only - no YouTube title, channel name or logo, no seek bar, titles only */
 .pv{overflow:hidden}
+.ai-videos{grid-template-columns:repeat(3,minmax(0,300px))!important;align-items:start}
+@media(max-width:620px){.ai-videos{grid-template-columns:minmax(0,300px)!important}}
 .pv iframe.yt{position:absolute;left:0;top:-64px;width:100%;height:calc(100% + 128px)!important}
 .card .meta i{display:none}
-.seek{display:none!important}
 </style>
 </head>
 
@@ -742,6 +743,7 @@ img,video,iframe,canvas,svg{max-width:100%}
     <div class="pwin">
       <div class="pbar" aria-hidden="true"><b></b><span>Naam Foundation &times; Tata Motors</span><em id="ptc">00:00:00:00</em></div>
       <div class="vp" id="hv" role="button" tabindex="0" data-t="Naam Foundation and Tata Motors documentary" data-k="fFUwTmRuT084MkthfHk="></div>
+      <div class="seek"><input id="seek" type="range" min="0" max="1000" step="40" value="0" aria-label="Seek through the Naam Foundation video" disabled><span id="sk">00:00 / 00:00</span></div>
     </div>
     <i class="sh s2" style="--d:26;--z:90"></i>
   </div>
@@ -1127,9 +1129,17 @@ if(!RM)$$("[data-to]").forEach(e=>{e.textContent="0";io.observe(e)});
    else{if(snd){p.unMute();p.setVolume(100)}else p.mute();p.playVideo()}
   }catch(e){}};
 
- function seekUI(st,p){const tc=$("#ptc");if(!tc)return;
-  const z=x=>String(Math.floor(x)).padStart(2,"0"),fr=t=>"00:"+z(t/60%60)+":"+z(t%60)+":"+z((t%1)*25);
-  p.on("timeupdate",d=>{tc.textContent=fr(d.seconds)})}
+ function seekUI(st,p){const r=$("#seek"),o=$("#sk"),tc=$("#ptc");if(!r)return;window.__vt=true;st.hp=p;
+  const z=x=>String(Math.floor(x)).padStart(2,"0"),mm=t=>z(t/60)+":"+z(t%60),fr=t=>"00:"+z(t/60%60)+":"+z(t%60)+":"+z((t%1)*25);
+  const S2=st.sk||(st.sk={dur:0,drag:false,w:0});
+  const paintS=t=>{r.style.setProperty("--p",S2.dur?Math.min(100,t/S2.dur*100)+"%":"0%");o.textContent=mm(t)+" / "+mm(S2.dur);if(tc)tc.textContent=fr(t)};
+  const setDur=d=>{if(!d)return;S2.dur=d;r.max=Math.floor(d*1000/40)*40;r.disabled=false};
+  p.getDuration().then(d=>{setDur(d);paintS(0)}).catch(()=>{});
+  p.on("timeupdate",d=>{if(S2.drag)return;setDur(d.duration);r.value=d.seconds*1000;paintS(d.seconds)});
+  if(S2.bound)return;S2.bound=true;
+  const end=()=>{S2.drag=false;st.hp.play().catch(()=>{})};
+  r.addEventListener("input",()=>{S2.drag=true;const t=r.value/1000;paintS(t);st.hp.setCurrentTime(t).catch(()=>{});clearTimeout(S2.w);S2.w=setTimeout(end,400)});
+  r.addEventListener("change",()=>{clearTimeout(S2.w);end()})}
  const attach=st=>{if(st.att)return;st.att=true;
   if(st.vimeo)vmReady.then(()=>{try{const p=new Vimeo.Player(st.f);st.p=p;p.on("playing",()=>reveal(st));p.on("error",()=>{st.err=true;st.retry&&st.retry()});if(st.c.id==="hv")seekUI(st,p);p.on("ended",()=>{p.play().catch(()=>{})});p.on("pause",()=>{p.play().catch(()=>{})});p.ready().then(()=>{st.ready=true;sync(st)}).catch(()=>{})}catch(e){}});
   else window.__yt.then(()=>{try{st.p=new YT.Player(st.f,{events:{onError:()=>{st.err=true;st.retry&&st.retry()},onReady:()=>{st.ready=true;sync(st)},onStateChange:e=>{if(e.data===1)reveal(st);else if(e.data===0){try{st.p.seekTo(0);st.p.playVideo()}catch(_){}}else if(e.data===2||e.data===5||e.data===-1){try{st.p.playVideo()}catch(_){}}}}})}catch(e){}})};
